@@ -1,9 +1,12 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
+import { useAudio } from "@/lib/stores/useAudio";
 
 export function GameOverScreen() {
   const { restart, score, currentStage, totalApples } = useKnifeHit();
+  const { playButton } = useAudio();
   
   const goToMenu = () => {
+    playButton();
     useKnifeHit.setState({ phase: 'menu' });
   };
   
@@ -144,7 +147,10 @@ export function GameOverScreen() {
       
       {/* RESTART Button */}
       <button
-        onClick={restart}
+        onClick={() => {
+          playButton();
+          restart();
+        }}
         style={{
           padding: '20px 70px',
           fontSize: '28px',

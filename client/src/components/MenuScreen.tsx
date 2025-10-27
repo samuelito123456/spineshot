@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 import { useKnives } from "@/lib/stores/useKnives";
+import { useAudio } from "@/lib/stores/useAudio";
 import { KnifeShop } from "./KnifeShop";
 
 export function MenuScreen() {
   const { startGame, currentStage, score, totalApples } = useKnifeHit();
   const currentKnife = useKnives((state) => state.getCurrentKnife());
+  const { playButton } = useAudio();
   const [showShop, setShowShop] = useState(false);
   
   if (showShop) {
@@ -153,7 +155,10 @@ export function MenuScreen() {
       
       {/* Play Button */}
       <button
-        onClick={startGame}
+        onClick={() => {
+          playButton();
+          startGame();
+        }}
         style={{
           padding: '18px 60px',
           fontSize: '32px',
@@ -201,7 +206,10 @@ export function MenuScreen() {
         alignItems: 'center'
       }}>
         <div 
-          onClick={() => setShowShop(true)}
+          onClick={() => {
+            playButton();
+            setShowShop(true);
+          }}
           style={{ 
             fontSize: '50px', 
             cursor: 'pointer', 

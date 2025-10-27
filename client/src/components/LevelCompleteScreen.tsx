@@ -1,12 +1,17 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
+import { useAudio } from "@/lib/stores/useAudio";
 import { useEffect, useState } from "react";
 
 export function LevelCompleteScreen() {
   const { nextLevel, currentStage, score, isBossStage } = useKnifeHit();
+  const { playSuccess } = useAudio();
   const [scale, setScale] = useState(0);
   
   // Auto-advance after a short delay
   useEffect(() => {
+    // Play success sound when screen appears
+    playSuccess();
+    
     // Animate in
     setTimeout(() => setScale(1), 10);
     
@@ -16,7 +21,7 @@ export function LevelCompleteScreen() {
     }, 1200);
     
     return () => clearTimeout(timer);
-  }, [nextLevel]);
+  }, [nextLevel, playSuccess]);
   
   return (
     <div style={{

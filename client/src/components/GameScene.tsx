@@ -26,7 +26,7 @@ export function GameScene() {
   const [waitingKnifeKey, setWaitingKnifeKey] = useState(0);
   
   const { phase, stuckKnives, apples, throwKnife, gameOver, hitApple, updateRotation } = useKnifeHit();
-  const { playHit, playSuccess, playError } = useAudio();
+  const { playHit, playSuccess } = useAudio();
 
   // Update rotation
   useFrame((state, delta) => {
@@ -81,9 +81,6 @@ export function GameScene() {
         console.log("COLLISION! Knife too close to existing knife! Diff:", (diff * 180 / Math.PI).toFixed(1), "degrees");
         setFlyingKnife(null);
         setBouncingKnife(true);
-        
-        // Play error sound
-        playError();
         
         // Delay game over to show bounce animation
         setTimeout(() => {
