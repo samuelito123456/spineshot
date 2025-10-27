@@ -80,8 +80,9 @@ const getRotationSpeed = (stage: number): number => {
   return isBoss ? baseSpeed * 1.8 * variation : baseSpeed * variation;
 };
 
-// Load high score from localStorage
+// Load high score from localStorage - guard against SSR
 const loadHighScore = (): number => {
+  if (typeof window === 'undefined') return 0;
   try {
     const saved = localStorage.getItem('knifeHitHighScore');
     return saved ? parseInt(saved, 10) : 0;
@@ -90,12 +91,34 @@ const loadHighScore = (): number => {
   }
 };
 
-// Save high score to localStorage
+// Save high score to localStorage - guard against SSR
 const saveHighScore = (score: number): void => {
+  if (typeof window === 'undefined') return;
   try {
     localStorage.setItem('knifeHitHighScore', score.toString());
   } catch {
     console.log('Failed to save high score');
+  }
+};
+
+// Load totalApples from localStorage
+const loadTotalApples = (): number => {
+  if (typeof window === 'undefined') return 0;
+  try {
+    const saved = localStorage.getItem('knifeHitTotalApples');
+    return saved ? parseInt(saved, 10) : 0;
+  } catch {
+    return 0;
+  }
+};
+
+// Save totalApples to localStorage
+const saveTotalApples = (apples: number): void => {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem('knifeHitTotalApples', apples.toString());
+  } catch {
+    console.log('Failed to save total apples');
   }
 };
 
@@ -112,7 +135,7 @@ export const useKnifeHit = create<KnifeHitState>()(
     rotationSpeed: 0.8,
     rotationDirection: 1,
     isBossStage: false,
-    totalApples: 0,
+    totalApples: loadTotalApples(),
     rotationPattern: 'steady',
     patternTimer: 0,
     
@@ -187,6 +210,9 @@ export const useKnifeHit = create<KnifeHitState>()(
         totalApples: newTotalApples
       });
       
+      // Persist totalApples
+      saveTotalApples(newTotalApples);
+      
       console.log(`Apple hit! +${applePoints} points. Total score: ${newScore}, Total apples: ${newTotalApples}`);
     },
     
@@ -194,6 +220,10 @@ export const useKnifeHit = create<KnifeHitState>()(
       const state = get();
       const newTotalApples = Math.max(0, state.totalApples - amount);
       set({ totalApples: newTotalApples });
+      
+      // Persist totalApples
+      saveTotalApples(newTotalApples);
+      
       console.log(`Spent ${amount} apples. Remaining: ${newTotalApples}`);
     },
     
@@ -239,17 +269,13 @@ export const useKnifeHit = create<KnifeHitState>()(
     
     updateRotation: (delta: number) => {
       const state = get();
-      let newTimer = state.patternTimer + delta;
-      let newPattern = state.rotationPattern;
-      let newSpeed = state.rotationSpeed;
-      let newDirection = state.rotationDirection;
+      const newTimer = state.patternTimer + delta;
       
       // Pattern changes every 3-5 seconds for variety
-      const patternDuration = 3 + Math.random() * 2;
+      const patternDuration = 3 + (state.currentStage % 3);
       
+      // Check if we need to switch pattern
       if (newTimer > patternDuration) {
-        newTimer = 0;
-        
         // Choose new pattern based on stage difficulty
         const patterns: Array<'steady' | 'accelerating' | 'decelerating' | 'pause' | 'reverse'> = 
           ['steady', 'accelerating', 'decelerating'];
@@ -259,16 +285,14 @@ export const useKnifeHit = create<KnifeHitState>()(
           patterns.push('pause', 'reverse');
         }
         
-        newPattern = patterns[Math.floor(Math.random() * patterns.length)];
+        const newPattern = patterns[Math.floor(Math.random() * patterns.length)];
         
-        // Reverse direction sometimes
-        if (Math.random() < 0.3) {
-          newDirection = -newDirection;
-        }
+        // Reverse direction sometimes (30% chance)
+        const newDirection = Math.random() < 0.3 ? -state.rotationDirection : state.rotationDirection;
         
         set({ 
           rotationPattern: newPattern, 
-          patternTimer: newTimer,
+          patternTimer: 0,
           rotationDirection: newDirection
         });
       } else {
@@ -277,21 +301,22 @@ export const useKnifeHit = create<KnifeHitState>()(
       
       // Apply pattern effects
       let speedMultiplier = 1;
+      const progress = state.patternTimer / patternDuration;
       
       switch (state.rotationPattern) {
         case 'accelerating':
-          speedMultiplier = 0.7 + (state.patternTimer / patternDuration) * 0.8; // 0.7 to 1.5
+          speedMultiplier = 0.7 + progress * 0.8; // 0.7 to 1.5
           break;
         case 'decelerating':
-          speedMultiplier = 1.5 - (state.patternTimer / patternDuration) * 0.8; // 1.5 to 0.7
+          speedMultiplier = 1.5 - progress * 0.8; // 1.5 to 0.7
           break;
         case 'pause':
-          // Pause for brief moment then resume
-          speedMultiplier = state.patternTimer < 1 ? 0 : 1.2;
+          // Pause for first 0.7s then resume faster
+          speedMultiplier = progress < 0.3 ? 0.1 : 1.3;
           break;
         case 'reverse':
-          // Quick direction changes
-          speedMultiplier = Math.sin(state.patternTimer * 3) > 0 ? 1 : -1;
+          // Quick direction reversals within the pattern
+          speedMultiplier = Math.sin(state.patternTimer * 2.5) > 0 ? 1.2 : -0.8;
           break;
         case 'steady':
         default:

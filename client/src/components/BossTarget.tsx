@@ -1,9 +1,20 @@
+import { useMemo } from "react";
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 import * as THREE from "three";
 
 export function BossTarget() {
   const currentStage = useKnifeHit((state) => state.currentStage);
   const bossNumber = Math.floor(currentStage / 5);
+  
+  // Pre-calculate random values for sprinkles/textures - use bossNumber not currentStage
+  const randomElements = useMemo(() => {
+    return Array.from({ length: 30 }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      radius: 0.5 + Math.random() * 1.3,
+      size: 0.08,
+      color: ["#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#FF00FF"][Math.floor(Math.random() * 5)]
+    }));
+  }, [bossNumber]);
   
   // Different boss targets based on stage
   const getBossType = () => {
@@ -112,21 +123,16 @@ export function BossTarget() {
             <meshStandardMaterial color="#021C32" />
           </mesh>
           {/* Sprinkles */}
-          {Array.from({ length: 20 }).map((_, i) => {
-            const angle = Math.random() * Math.PI * 2;
-            const radius = 1.2 + Math.random() * 0.6;
-            const colors = ["#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#FF00FF"];
-            return (
-              <mesh 
-                key={i} 
-                position={[Math.cos(angle) * radius, Math.sin(angle) * radius, 0.26]}
-                rotation={[0, 0, Math.random() * Math.PI]}
-              >
-                <boxGeometry args={[0.15, 0.05, 0.02]} />
-                <meshStandardMaterial color={colors[i % colors.length]} />
-              </mesh>
-            );
-          })}
+          {randomElements.slice(0, 20).map((elem, i) => (
+            <mesh 
+              key={i} 
+              position={[Math.cos(elem.angle) * (1.2 + elem.radius * 0.3), Math.sin(elem.angle) * (1.2 + elem.radius * 0.3), 0.26]}
+              rotation={[0, 0, elem.angle]}
+            >
+              <boxGeometry args={[0.15, 0.05, 0.02]} />
+              <meshStandardMaterial color={elem.color} />
+            </mesh>
+          ))}
         </>
       )}
       
@@ -188,16 +194,12 @@ export function BossTarget() {
             <meshStandardMaterial color={boss.color1} metalness={0.3} roughness={0.7} />
           </mesh>
           {/* Orange texture - bumpy surface */}
-          {Array.from({ length: 30 }).map((_, i) => {
-            const angle = Math.random() * Math.PI * 2;
-            const radius = 0.5 + Math.random() * 1.3;
-            return (
-              <mesh key={i} position={[Math.cos(angle) * radius, Math.sin(angle) * radius, 0.21]}>
-                <sphereGeometry args={[0.08, 8, 8]} />
-                <meshStandardMaterial color={boss.color2} />
-              </mesh>
-            );
-          })}
+          {randomElements.map((elem, i) => (
+            <mesh key={i} position={[Math.cos(elem.angle) * elem.radius, Math.sin(elem.angle) * elem.radius, 0.21]}>
+              <sphereGeometry args={[elem.size, 8, 8]} />
+              <meshStandardMaterial color={boss.color2} />
+            </mesh>
+          ))}
         </>
       )}
       
