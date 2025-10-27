@@ -78,11 +78,9 @@ export function GameUI() {
         <div style={{
           fontSize: '28px',
           fontWeight: '900',
-          color: isBossStage ? '#FFD700' : 'white',
+          color: isBossStage ? '#FFD700' : '#7FFF00',
           letterSpacing: '2px',
-          textShadow: isBossStage 
-            ? '0 2px 8px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.4)' 
-            : '0 2px 8px rgba(0,0,0,0.6)'
+          textShadow: '0 2px 8px rgba(0,0,0,0.5), 0 0 20px rgba(127,255,0,0.3)'
         }}>
           STAGE {currentStage}
         </div>
