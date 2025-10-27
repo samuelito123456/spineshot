@@ -1,0 +1,194 @@
+import { create } from "zustand";
+import { subscribeWithSelector } from "zustand/middleware";
+
+export type GamePhase = "menu" | "playing" | "level_complete" | "game_over";
+
+export interface StuckKnife {
+  id: string;
+  angle: number;
+  distance: number;
+}
+
+export interface Apple {
+  id: string;
+  angle: number;
+  distance: number;
+  hit: boolean;
+}
+
+export interface KnifeHitState {
+  phase: GamePhase;
+  currentStage: number;
+  knivesPerStage: number;
+  knivesRemaining: number;
+  stuckKnives: StuckKnife[];
+  apples: Apple[];
+  score: number;
+  rotationSpeed: number;
+  rotationDirection: number;
+  isBossStage: boolean;
+  
+  // Actions
+  startGame: () => void;
+  throwKnife: (angle: number) => void;
+  hitApple: (appleId: string) => void;
+  gameOver: () => void;
+  nextLevel: () => void;
+  restart: () => void;
+  updateRotation: (delta: number) => number;
+}
+
+// Helper function to generate apples for a stage
+const generateApples = (stage: number): Apple[] => {
+  const isBoss = stage % 5 === 0;
+  const appleCount = isBoss ? 3 : Math.min(Math.floor(stage / 3) + 1, 3);
+  
+  const apples: Apple[] = [];
+  for (let i = 0; i < appleCount; i++) {
+    apples.push({
+      id: `apple-${stage}-${i}`,
+      angle: (Math.PI * 2 / appleCount) * i + Math.random() * 0.5,
+      distance: 1.2,
+      hit: false
+    });
+  }
+  return apples;
+};
+
+// Helper function to calculate knives per stage
+const getKnivesForStage = (stage: number): number => {
+  if (stage <= 2) return 7;
+  if (stage <= 5) return 8;
+  if (stage <= 10) return 9;
+  if (stage <= 15) return 10;
+  return Math.min(12, 10 + Math.floor((stage - 15) / 5));
+};
+
+// Helper function to get rotation speed
+const getRotationSpeed = (stage: number): number => {
+  const isBoss = stage % 5 === 0;
+  const baseSpeed = 0.8 + (stage * 0.05);
+  return isBoss ? baseSpeed * 1.5 : baseSpeed;
+};
+
+export const useKnifeHit = create<KnifeHitState>()(
+  subscribeWithSelector((set, get) => ({
+    phase: "menu",
+    currentStage: 1,
+    knivesPerStage: 7,
+    knivesRemaining: 7,
+    stuckKnives: [],
+    apples: generateApples(1),
+    score: 0,
+    rotationSpeed: 0.8,
+    rotationDirection: 1,
+    isBossStage: false,
+    
+    startGame: () => {
+      const stage = 1;
+      const knivesCount = getKnivesForStage(stage);
+      
+      set({
+        phase: "playing",
+        currentStage: stage,
+        knivesPerStage: knivesCount,
+        knivesRemaining: knivesCount,
+        stuckKnives: [],
+        apples: generateApples(stage),
+        score: 0,
+        rotationSpeed: getRotationSpeed(stage),
+        rotationDirection: 1,
+        isBossStage: false
+      });
+      
+      console.log("Game started! Stage 1");
+    },
+    
+    throwKnife: (angle: number) => {
+      const state = get();
+      
+      if (state.phase !== "playing" || state.knivesRemaining <= 0) {
+        return;
+      }
+      
+      // Add knife to stuck knives
+      const newKnife: StuckKnife = {
+        id: `knife-${Date.now()}-${Math.random()}`,
+        angle: angle,
+        distance: 1.0
+      };
+      
+      const newKnivesRemaining = state.knivesRemaining - 1;
+      const newStuckKnives = [...state.stuckKnives, newKnife];
+      
+      console.log(`Knife thrown at angle ${(angle * 180 / Math.PI).toFixed(1)}°, ${newKnivesRemaining} remaining`);
+      
+      // Check if level is complete
+      if (newKnivesRemaining === 0) {
+        set({
+          stuckKnives: newStuckKnives,
+          knivesRemaining: newKnivesRemaining,
+          phase: "level_complete"
+        });
+        console.log("Level complete!");
+      } else {
+        set({
+          stuckKnives: newStuckKnives,
+          knivesRemaining: newKnivesRemaining
+        });
+      }
+    },
+    
+    hitApple: (appleId: string) => {
+      const state = get();
+      const updatedApples = state.apples.map(apple => 
+        apple.id === appleId ? { ...apple, hit: true } : apple
+      );
+      
+      const applePoints = state.isBossStage ? 15 : 10;
+      
+      set({
+        apples: updatedApples,
+        score: state.score + applePoints
+      });
+      
+      console.log(`Apple hit! +${applePoints} points. Total score: ${state.score + applePoints}`);
+    },
+    
+    gameOver: () => {
+      console.log("Game Over!");
+      set({ phase: "game_over" });
+    },
+    
+    nextLevel: () => {
+      const state = get();
+      const nextStage = state.currentStage + 1;
+      const knivesCount = getKnivesForStage(nextStage);
+      const isBoss = nextStage % 5 === 0;
+      
+      console.log(`Advancing to stage ${nextStage}${isBoss ? " (BOSS)" : ""}`);
+      
+      set({
+        phase: "playing",
+        currentStage: nextStage,
+        knivesPerStage: knivesCount,
+        knivesRemaining: knivesCount,
+        stuckKnives: [],
+        apples: generateApples(nextStage),
+        rotationSpeed: getRotationSpeed(nextStage),
+        rotationDirection: Math.random() > 0.5 ? 1 : -1,
+        isBossStage: isBoss
+      });
+    },
+    
+    restart: () => {
+      console.log("Restarting game...");
+      get().startGame();
+    },
+    
+    updateRotation: (delta: number) => {
+      const state = get();
+      return state.rotationSpeed * state.rotationDirection * delta;
+    }
+  }))
+);
