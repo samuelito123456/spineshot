@@ -113,11 +113,11 @@ export function GameUI() {
       {/* Bottom Left - Remaining knives counter (3D mini knife icons) */}
       <div style={{
         position: 'absolute',
-        bottom: '40px',
-        left: '25px',
+        bottom: '30px',
+        left: '20px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '8px',
+        gap: '4px',
         pointerEvents: 'none'
       }}>
         {Array.from({ length: knivesPerStage }).map((_, i) => {
@@ -126,8 +126,8 @@ export function GameUI() {
             <div
               key={i}
               style={{
-                width: '50px',
-                height: '60px',
+                width: '70px',
+                height: '80px',
                 opacity: isThrown ? 0.25 : 1,
                 filter: isThrown ? 'grayscale(100%) brightness(0.5)' : 'drop-shadow(0 3px 6px rgba(0,0,0,0.5))',
                 transition: 'all 0.3s ease'
@@ -139,7 +139,7 @@ export function GameUI() {
               >
                 <ambientLight intensity={0.8} />
                 <directionalLight position={[2, 2, 2]} intensity={1} />
-                <group scale={0.8}>
+                <group scale={1}>
                   <Knife3D
                     bladeColor={currentKnife.bladeColor}
                     handleColor={currentKnife.handleColor}
