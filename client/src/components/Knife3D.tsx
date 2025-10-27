@@ -5,9 +5,10 @@ interface Knife3DProps {
   bladeColor: string;
   handleColor: string;
   knifeId: string;
+  opacity?: number;
 }
 
-export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
+export function Knife3D({ bladeColor, handleColor, knifeId, opacity = 1 }: Knife3DProps) {
   // Enhanced blade with better graphics
   const getBladeShape = () => {
     return (
@@ -20,6 +21,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
             metalness={0.95}
             roughness={0.1}
             envMapIntensity={1.5}
+            transparent={opacity < 1}
+            opacity={opacity}
           />
         </mesh>
         
@@ -29,7 +32,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
           <meshBasicMaterial 
             color="#ffffff"
             transparent
-            opacity={0.6}
+            opacity={0.6 * opacity}
           />
         </mesh>
         
@@ -40,6 +43,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
             color="#888888"
             metalness={0.9}
             roughness={0.2}
+            transparent={opacity < 1}
+            opacity={opacity}
           />
         </mesh>
         
@@ -51,6 +56,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
             metalness={0.95}
             roughness={0.1}
             envMapIntensity={1.5}
+            transparent={opacity < 1}
+            opacity={opacity}
           />
         </mesh>
         
@@ -60,7 +67,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
           <meshBasicMaterial 
             color="#ffffff"
             transparent
-            opacity={0.5}
+            opacity={0.5 * opacity}
           />
         </mesh>
       </group>
@@ -78,6 +85,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
             color={handleColor}
             roughness={0.5}
             metalness={0.1}
+            transparent={opacity < 1}
+            opacity={opacity}
           />
         </mesh>
         
@@ -88,6 +97,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
             <meshStandardMaterial 
               color="#000000"
               roughness={0.8}
+              transparent={opacity < 1}
+              opacity={opacity}
             />
           </mesh>
         ))}
@@ -98,7 +109,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
           <meshBasicMaterial 
             color="#ffffff"
             transparent
-            opacity={0.2}
+            opacity={0.2 * opacity}
           />
         </mesh>
         
@@ -109,6 +120,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
             color={handleColor}
             roughness={0.4}
             metalness={0.2}
+            transparent={opacity < 1}
+            opacity={opacity}
           />
         </mesh>
         
@@ -118,7 +131,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
           <meshBasicMaterial 
             color="#ffffff"
             transparent
-            opacity={0.3}
+            opacity={0.3 * opacity}
           />
         </mesh>
       </group>
@@ -134,6 +147,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
           color="#707070"
           metalness={0.9}
           roughness={0.2}
+          transparent={opacity < 1}
+          opacity={opacity}
         />
       </mesh>
       
@@ -143,7 +158,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         <meshBasicMaterial 
           color="#ffffff"
           transparent
-          opacity={0.4}
+          opacity={0.4 * opacity}
         />
       </mesh>
       
@@ -156,7 +171,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         <meshBasicMaterial 
           color="#000000"
           transparent
-          opacity={0.2}
+          opacity={0.2 * opacity}
         />
       </mesh>
     </group>
