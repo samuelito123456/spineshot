@@ -29,6 +29,8 @@ export interface KnifeHitState {
   rotationDirection: number;
   isBossStage: boolean;
   totalApples: number;
+  rotationPattern: 'steady' | 'accelerating' | 'decelerating' | 'pause' | 'reverse';
+  patternTimer: number;
   
   // Actions
   startGame: () => void;
@@ -111,6 +113,8 @@ export const useKnifeHit = create<KnifeHitState>()(
     rotationDirection: 1,
     isBossStage: false,
     totalApples: 0,
+    rotationPattern: 'steady',
+    patternTimer: 0,
     
     startGame: () => {
       const stage = 1;
@@ -235,7 +239,67 @@ export const useKnifeHit = create<KnifeHitState>()(
     
     updateRotation: (delta: number) => {
       const state = get();
-      return state.rotationSpeed * state.rotationDirection * delta;
+      let newTimer = state.patternTimer + delta;
+      let newPattern = state.rotationPattern;
+      let newSpeed = state.rotationSpeed;
+      let newDirection = state.rotationDirection;
+      
+      // Pattern changes every 3-5 seconds for variety
+      const patternDuration = 3 + Math.random() * 2;
+      
+      if (newTimer > patternDuration) {
+        newTimer = 0;
+        
+        // Choose new pattern based on stage difficulty
+        const patterns: Array<'steady' | 'accelerating' | 'decelerating' | 'pause' | 'reverse'> = 
+          ['steady', 'accelerating', 'decelerating'];
+        
+        // Add more complex patterns for higher stages
+        if (state.currentStage > 3) {
+          patterns.push('pause', 'reverse');
+        }
+        
+        newPattern = patterns[Math.floor(Math.random() * patterns.length)];
+        
+        // Reverse direction sometimes
+        if (Math.random() < 0.3) {
+          newDirection = -newDirection;
+        }
+        
+        set({ 
+          rotationPattern: newPattern, 
+          patternTimer: newTimer,
+          rotationDirection: newDirection
+        });
+      } else {
+        set({ patternTimer: newTimer });
+      }
+      
+      // Apply pattern effects
+      let speedMultiplier = 1;
+      
+      switch (state.rotationPattern) {
+        case 'accelerating':
+          speedMultiplier = 0.7 + (state.patternTimer / patternDuration) * 0.8; // 0.7 to 1.5
+          break;
+        case 'decelerating':
+          speedMultiplier = 1.5 - (state.patternTimer / patternDuration) * 0.8; // 1.5 to 0.7
+          break;
+        case 'pause':
+          // Pause for brief moment then resume
+          speedMultiplier = state.patternTimer < 1 ? 0 : 1.2;
+          break;
+        case 'reverse':
+          // Quick direction changes
+          speedMultiplier = Math.sin(state.patternTimer * 3) > 0 ? 1 : -1;
+          break;
+        case 'steady':
+        default:
+          speedMultiplier = 1;
+          break;
+      }
+      
+      return state.rotationSpeed * state.rotationDirection * speedMultiplier * delta;
     },
     
     loadHighScore: () => {
