@@ -30,26 +30,11 @@ export function MenuScreen() {
       <div style={{
         position: 'absolute',
         top: '20px',
-        left: '20px',
         right: '20px',
         display: 'flex',
-        justifyContent: 'space-between',
         alignItems: 'center',
         zIndex: 10
       }}>
-        {/* Settings Icon */}
-        <div style={{
-          width: '50px',
-          height: '50px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          fontSize: '32px'
-        }}>
-          ⚙️
-        </div>
-        
         {/* Apple Counter */}
         <div style={{
           display: 'flex',
