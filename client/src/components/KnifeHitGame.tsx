@@ -43,13 +43,17 @@ export function KnifeHitGame() {
                 antialias: true,
                 alpha: true
               }}
+              onCreated={({ gl }) => {
+                gl.setClearColor(0x000000, 0);
+              }}
               style={{ 
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 width: '100%',
                 height: '100%',
-                background: 'transparent'
+                background: 'transparent',
+                pointerEvents: 'auto'
               }}
             >
               <Suspense fallback={null}>
