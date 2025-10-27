@@ -117,7 +117,7 @@ export function GameUI() {
         left: '20px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '4px',
+        gap: '0px',
         pointerEvents: 'none'
       }}>
         {Array.from({ length: knivesPerStage }).map((_, i) => {
