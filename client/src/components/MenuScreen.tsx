@@ -212,18 +212,46 @@ export function MenuScreen() {
         left: '50%',
         transform: 'translateX(-50%)',
         display: 'flex',
-        gap: '30px',
+        gap: '50px',
         alignItems: 'center'
       }}>
-        <div style={{ fontSize: '40px', cursor: 'pointer', opacity: 0.7, color: '#4267B2' }}>f</div>
-        <div style={{ fontSize: '40px', cursor: 'pointer', opacity: 0.7 }}>⭐</div>
         <div 
           onClick={() => setShowShop(true)}
-          style={{ fontSize: '40px', cursor: 'pointer', opacity: 0.7 }}
+          style={{ 
+            fontSize: '50px', 
+            cursor: 'pointer', 
+            opacity: 0.8,
+            transition: 'all 0.2s'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.opacity = '1';
+            e.currentTarget.style.transform = 'scale(1.1)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.opacity = '0.8';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
         >
           🎁
         </div>
-        <div style={{ fontSize: '40px', cursor: 'pointer', opacity: 0.7 }}>🔧</div>
+        <div 
+          style={{ 
+            fontSize: '50px', 
+            cursor: 'pointer', 
+            opacity: 0.8,
+            transition: 'all 0.2s'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.opacity = '1';
+            e.currentTarget.style.transform = 'scale(1.1)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.opacity = '0.8';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+        >
+          ⚙️
+        </div>
       </div>
     </div>
   );
