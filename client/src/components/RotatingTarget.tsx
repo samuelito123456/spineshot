@@ -21,7 +21,7 @@ export function RotatingTarget() {
   const targetColor = isBossStage ? getBossColor(currentStage) : "#8B4513";
   
   return (
-    <mesh>
+    <mesh rotation={[Math.PI / 2, 0, 0]}>
       <cylinderGeometry args={[2, 2, 0.4, 32]} />
       <meshStandardMaterial 
         map={woodTexture}

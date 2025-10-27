@@ -13,7 +13,7 @@ export function StuckKnives({ knives }: StuckKnivesProps) {
         const y = Math.sin(knife.angle) * 2.2;
         
         return (
-          <group key={knife.id} position={[x, y, 0]} rotation={[0, 0, knife.angle + Math.PI / 2]}>
+          <group key={knife.id} position={[x, y, 0.3]} rotation={[0, 0, knife.angle + Math.PI / 2]}>
             {/* Knife blade */}
             <mesh position={[0, 0.4, 0]}>
               <boxGeometry args={[0.08, 0.8, 0.02]} />
