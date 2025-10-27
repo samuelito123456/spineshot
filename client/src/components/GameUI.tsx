@@ -1,7 +1,7 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 
 export function GameUI() {
-  const { currentStage, knivesRemaining, knivesPerStage, score, isBossStage } = useKnifeHit();
+  const { currentStage, knivesRemaining, knivesPerStage, score, highScore, isBossStage } = useKnifeHit();
   
   return (
     <div style={{
@@ -32,10 +32,19 @@ export function GameUI() {
         </div>
         <div style={{
           fontSize: '18px',
-          opacity: 0.9
+          opacity: 0.9,
+          marginBottom: '5px'
         }}>
           Score: {score}
         </div>
+        {highScore > 0 && (
+          <div style={{
+            fontSize: '14px',
+            opacity: 0.7
+          }}>
+            Best: {highScore}
+          </div>
+        )}
       </div>
       
       {/* Bottom UI - Knife Counter */}

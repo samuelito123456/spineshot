@@ -1,7 +1,8 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 
 export function GameOverScreen() {
-  const { restart, score, currentStage } = useKnifeHit();
+  const { restart, score, currentStage, highScore } = useKnifeHit();
+  const isNewHighScore = score === highScore && score > 0;
   
   return (
     <div style={{
@@ -28,6 +29,17 @@ export function GameOverScreen() {
         GAME OVER
       </div>
       
+      {isNewHighScore && (
+        <div style={{
+          fontSize: '20px',
+          marginBottom: '15px',
+          color: '#FFD700',
+          fontWeight: 'bold'
+        }}>
+          🎉 NEW HIGH SCORE! 🎉
+        </div>
+      )}
+      
       <div style={{
         fontSize: '24px',
         marginBottom: '10px',
@@ -39,10 +51,26 @@ export function GameOverScreen() {
       <div style={{
         fontSize: '32px',
         fontWeight: 'bold',
-        marginBottom: '40px'
+        marginBottom: '10px'
       }}>
         Score: {score}
       </div>
+      
+      {highScore > 0 && !isNewHighScore && (
+        <div style={{
+          fontSize: '18px',
+          marginBottom: '30px',
+          opacity: 0.7
+        }}>
+          Best: {highScore}
+        </div>
+      )}
+      
+      {isNewHighScore && (
+        <div style={{
+          marginBottom: '30px'
+        }} />
+      )}
       
       <button
         onClick={restart}

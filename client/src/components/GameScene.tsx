@@ -4,14 +4,22 @@ import { RotatingTarget } from "./RotatingTarget";
 import { FlyingKnife } from "./FlyingKnife";
 import { StuckKnives } from "./StuckKnives";
 import { Apples } from "./Apples";
+import { ParticleEffect } from "./ParticleEffect";
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 import { useAudio } from "@/lib/stores/useAudio";
 import * as THREE from "three";
+
+interface Particle {
+  id: string;
+  position: [number, number, number];
+  color: string;
+}
 
 export function GameScene() {
   const targetRef = useRef<THREE.Group>(null);
   const [currentRotation, setCurrentRotation] = useState(0);
   const [flyingKnife, setFlyingKnife] = useState<{ startTime: number; targetAngle: number } | null>(null);
+  const [particles, setParticles] = useState<Particle[]>([]);
   
   const { phase, stuckKnives, apples, throwKnife, gameOver, hitApple, updateRotation } = useKnifeHit();
   const { playHit, playSuccess } = useAudio();
@@ -33,6 +41,10 @@ export function GameScene() {
     if (phase !== "playing" || flyingKnife !== null) return;
     
     console.log("Knife throw initiated! Target rotation:", (currentRotation * 180 / Math.PI).toFixed(1), "degrees");
+    
+    // Play throw sound
+    playHit();
+    
     setFlyingKnife({
       startTime: Date.now(),
       targetAngle: 0
@@ -78,13 +90,23 @@ export function GameScene() {
           console.log("Apple hit!");
           hitApple(apple.id);
           playSuccess();
+          
+          // Add particle effect
+          const radius = 1.6;
+          const x = Math.cos(apple.angle) * radius;
+          const y = Math.sin(apple.angle) * radius;
+          const newParticle: Particle = {
+            id: `particle-${Date.now()}-${Math.random()}`,
+            position: [x, y, 0.25],
+            color: "#FF0000"
+          };
+          setParticles(prev => [...prev, newParticle]);
         }
       }
     }
     
     // Knife successfully stuck
     throwKnife(knifeAngleOnTarget);
-    playHit();
     setFlyingKnife(null);
   };
 
@@ -104,6 +126,18 @@ export function GameScene() {
           onLanded={handleKnifeLanded}
         />
       )}
+      
+      {particles.map((particle) => (
+        <ParticleEffect
+          key={particle.id}
+          position={particle.position}
+          color={particle.color}
+          count={8}
+          onComplete={() => {
+            setParticles(prev => prev.filter(p => p.id !== particle.id));
+          }}
+        />
+      ))}
     </group>
   );
 }

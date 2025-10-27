@@ -24,9 +24,11 @@ export interface KnifeHitState {
   stuckKnives: StuckKnife[];
   apples: Apple[];
   score: number;
+  highScore: number;
   rotationSpeed: number;
   rotationDirection: number;
   isBossStage: boolean;
+  totalApples: number;
   
   // Actions
   startGame: () => void;
@@ -36,6 +38,8 @@ export interface KnifeHitState {
   nextLevel: () => void;
   restart: () => void;
   updateRotation: (delta: number) => number;
+  loadHighScore: () => void;
+  saveHighScore: () => void;
 }
 
 // Helper function to generate apples for a stage
@@ -64,11 +68,32 @@ const getKnivesForStage = (stage: number): number => {
   return Math.min(12, 10 + Math.floor((stage - 15) / 5));
 };
 
-// Helper function to get rotation speed
+// Helper function to get rotation speed with variation
 const getRotationSpeed = (stage: number): number => {
   const isBoss = stage % 5 === 0;
   const baseSpeed = 0.8 + (stage * 0.05);
-  return isBoss ? baseSpeed * 1.5 : baseSpeed;
+  // Add some randomness for variety
+  const variation = 0.8 + Math.random() * 0.4;
+  return isBoss ? baseSpeed * 1.8 * variation : baseSpeed * variation;
+};
+
+// Load high score from localStorage
+const loadHighScore = (): number => {
+  try {
+    const saved = localStorage.getItem('knifeHitHighScore');
+    return saved ? parseInt(saved, 10) : 0;
+  } catch {
+    return 0;
+  }
+};
+
+// Save high score to localStorage
+const saveHighScore = (score: number): void => {
+  try {
+    localStorage.setItem('knifeHitHighScore', score.toString());
+  } catch {
+    console.log('Failed to save high score');
+  }
 };
 
 export const useKnifeHit = create<KnifeHitState>()(
@@ -80,9 +105,11 @@ export const useKnifeHit = create<KnifeHitState>()(
     stuckKnives: [],
     apples: generateApples(1),
     score: 0,
+    highScore: loadHighScore(),
     rotationSpeed: 0.8,
     rotationDirection: 1,
     isBossStage: false,
+    totalApples: 0,
     
     startGame: () => {
       const stage = 1;
@@ -146,17 +173,29 @@ export const useKnifeHit = create<KnifeHitState>()(
       );
       
       const applePoints = state.isBossStage ? 15 : 10;
+      const newScore = state.score + applePoints;
+      const newTotalApples = state.totalApples + 1;
       
       set({
         apples: updatedApples,
-        score: state.score + applePoints
+        score: newScore,
+        totalApples: newTotalApples
       });
       
-      console.log(`Apple hit! +${applePoints} points. Total score: ${state.score + applePoints}`);
+      console.log(`Apple hit! +${applePoints} points. Total score: ${newScore}, Total apples: ${newTotalApples}`);
     },
     
     gameOver: () => {
+      const state = get();
       console.log("Game Over!");
+      
+      // Update high score if needed
+      if (state.score > state.highScore) {
+        saveHighScore(state.score);
+        set({ highScore: state.score });
+        console.log("New high score:", state.score);
+      }
+      
       set({ phase: "game_over" });
     },
     
@@ -189,6 +228,18 @@ export const useKnifeHit = create<KnifeHitState>()(
     updateRotation: (delta: number) => {
       const state = get();
       return state.rotationSpeed * state.rotationDirection * delta;
+    },
+    
+    loadHighScore: () => {
+      set({ highScore: loadHighScore() });
+    },
+    
+    saveHighScore: () => {
+      const state = get();
+      if (state.score > state.highScore) {
+        saveHighScore(state.score);
+        set({ highScore: state.score });
+      }
     }
   }))
 );
