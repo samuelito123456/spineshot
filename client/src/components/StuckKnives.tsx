@@ -9,24 +9,27 @@ export function StuckKnives({ knives }: StuckKnivesProps) {
   return (
     <>
       {knives.map((knife) => {
-        const x = Math.cos(knife.angle) * 2.2;
-        const y = Math.sin(knife.angle) * 2.2;
+        // Position knife at the edge of the target (radius 2.0)
+        // The knife sticks out from the target
+        const radius = 2.3;
+        const x = Math.cos(knife.angle) * radius;
+        const y = Math.sin(knife.angle) * radius;
         
         return (
-          <group key={knife.id} position={[x, y, 0.3]} rotation={[0, 0, knife.angle + Math.PI / 2]}>
-            {/* Knife blade */}
+          <group key={knife.id} position={[x, y, 0.25]} rotation={[0, 0, knife.angle + Math.PI / 2]}>
+            {/* Knife blade - pointing inward */}
             <mesh position={[0, 0.4, 0]}>
               <boxGeometry args={[0.08, 0.8, 0.02]} />
               <meshStandardMaterial color="#C0C0C0" metalness={0.8} roughness={0.2} />
             </mesh>
             
-            {/* Knife handle */}
+            {/* Knife handle - visible outside */}
             <mesh position={[0, -0.15, 0]}>
               <boxGeometry args={[0.12, 0.3, 0.04]} />
               <meshStandardMaterial color="#2C1810" />
             </mesh>
             
-            {/* Blade tip */}
+            {/* Blade tip - embedded in target */}
             <mesh position={[0, 0.85, 0]}>
               <coneGeometry args={[0.04, 0.15, 4]} />
               <meshStandardMaterial color="#C0C0C0" metalness={0.8} roughness={0.2} />
