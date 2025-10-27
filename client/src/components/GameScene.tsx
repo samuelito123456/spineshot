@@ -68,7 +68,7 @@ export function GameScene() {
     console.log("Knife landing - Target rotation:", (currentRotation * 180 / Math.PI).toFixed(1), "degrees, Knife will stick at:", (knifeAngleOnTarget * 180 / Math.PI).toFixed(1), "degrees");
     
     // Check collision with existing knives (minimum degrees apart)
-    const minAngleDifference = 0.15;
+    const minAngleDifference = 0.08;
     
     for (const knife of stuckKnives) {
       let diff = Math.abs(knifeAngleOnTarget - knife.angle);
