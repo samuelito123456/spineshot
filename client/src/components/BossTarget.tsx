@@ -1,10 +1,22 @@
 import { useMemo } from "react";
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
+import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 export function BossTarget() {
   const currentStage = useKnifeHit((state) => state.currentStage);
   const bossNumber = Math.floor(currentStage / 5);
+  
+  // Load textures
+  const lemonTexture = useTexture("/textures/lemon.jpg");
+  const tomatoTexture = useTexture("/textures/tomato.jpg");
+  const orangeTexture = useTexture("/textures/orange.jpg");
+  
+  // Configure textures
+  [lemonTexture, tomatoTexture, orangeTexture].forEach(texture => {
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(1, 1);
+  });
   
   // Pre-calculate random values for sprinkles/textures - use bossNumber not currentStage
   const randomElements = useMemo(() => {
@@ -69,7 +81,7 @@ export function BossTarget() {
           {/* Cheese wheel with holes */}
           <mesh>
             <cylinderGeometry args={[2, 2, 0.5, 32]} />
-            <meshStandardMaterial color={boss.color1} metalness={0.2} roughness={0.7} />
+            <meshStandardMaterial map={lemonTexture} metalness={0.2} roughness={0.7} />
           </mesh>
           {/* Cheese holes */}
           {[0, 1, 2, 3, 4, 5].map((i) => {
@@ -90,7 +102,7 @@ export function BossTarget() {
           {/* Tomato body */}
           <mesh>
             <cylinderGeometry args={[2, 2, 0.4, 32]} />
-            <meshStandardMaterial color={boss.color1} metalness={0.4} roughness={0.5} />
+            <meshStandardMaterial map={tomatoTexture} metalness={0.4} roughness={0.5} />
           </mesh>
           {/* Tomato stem pattern */}
           <mesh position={[0, 0, 0.21]}>
@@ -191,7 +203,7 @@ export function BossTarget() {
           {/* Orange body */}
           <mesh>
             <cylinderGeometry args={[2, 2, 0.4, 32]} />
-            <meshStandardMaterial color={boss.color1} metalness={0.3} roughness={0.7} />
+            <meshStandardMaterial map={orangeTexture} metalness={0.3} roughness={0.7} />
           </mesh>
           {/* Orange texture - bumpy surface */}
           {randomElements.map((elem, i) => (

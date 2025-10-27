@@ -5,11 +5,11 @@ import * as THREE from "three";
 
 export function RotatingTarget() {
   const isBossStage = useKnifeHit((state) => state.isBossStage);
-  const woodTexture = useTexture("/textures/wood.jpg");
+  const woodTexture = useTexture("/textures/wood_hq.jpg");
   
   // Configure wood texture for better appearance
   woodTexture.wrapS = woodTexture.wrapT = THREE.RepeatWrapping;
-  woodTexture.repeat.set(2, 2);
+  woodTexture.repeat.set(3, 3);
   
   // Show boss target for boss stages
   if (isBossStage) {
