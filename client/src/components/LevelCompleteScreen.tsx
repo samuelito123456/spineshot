@@ -1,14 +1,19 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export function LevelCompleteScreen() {
-  const { nextLevel, currentStage, score } = useKnifeHit();
+  const { nextLevel, currentStage, score, isBossStage } = useKnifeHit();
+  const [scale, setScale] = useState(0);
   
   // Auto-advance after a short delay
   useEffect(() => {
+    // Animate in
+    setTimeout(() => setScale(1), 10);
+    
     const timer = setTimeout(() => {
-      nextLevel();
-    }, 1500);
+      setScale(0);
+      setTimeout(nextLevel, 200);
+    }, 1200);
     
     return () => clearTimeout(timer);
   }, [nextLevel]);
@@ -24,7 +29,7 @@ export function LevelCompleteScreen() {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'rgba(2, 28, 50, 0.8)',
+      background: 'rgba(2, 28, 50, 0.85)',
       color: 'white',
       fontFamily: 'Inter, sans-serif',
       zIndex: 50,
@@ -33,16 +38,28 @@ export function LevelCompleteScreen() {
       <div style={{
         fontSize: '48px',
         fontWeight: 'bold',
-        marginBottom: '20px',
-        color: '#4CAF50',
-        animation: 'fadeIn 0.3s'
+        marginBottom: '15px',
+        color: isBossStage ? '#FFD700' : '#4CAF50',
+        transform: `scale(${scale})`,
+        transition: 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        textShadow: '0 0 20px rgba(0, 0, 0, 0.8)'
       }}>
-        STAGE {currentStage} COMPLETE!
+        {isBossStage ? '🎉 BOSS DEFEATED! 🎉' : `STAGE ${currentStage} COMPLETE!`}
       </div>
       
       <div style={{
         fontSize: '24px',
-        opacity: 0.9
+        opacity: scale * 0.9,
+        transition: 'opacity 0.3s'
+      }}>
+        {isBossStage ? '⭐ Amazing! ⭐' : 'Nice!'}
+      </div>
+      
+      <div style={{
+        fontSize: '18px',
+        marginTop: '10px',
+        opacity: scale * 0.7,
+        transition: 'opacity 0.3s'
       }}>
         Score: {score}
       </div>
