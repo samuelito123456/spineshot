@@ -132,19 +132,39 @@ export function MenuScreen() {
       
       {/* Knife Display */}
       <div style={{
-        marginBottom: '40px'
+        marginBottom: '40px',
+        filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.3))'
       }}>
-        <svg width="60" height="180" viewBox="0 0 60 180">
+        <svg width="80" height="200" viewBox="0 0 80 200">
+          <defs>
+            <linearGradient id="blade-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={currentKnife.bladeColor} stopOpacity="0.8" />
+              <stop offset="50%" stopColor={currentKnife.bladeColor} stopOpacity="1" />
+              <stop offset="100%" stopColor={currentKnife.bladeColor} stopOpacity="0.8" />
+            </linearGradient>
+            <radialGradient id="blade-shine">
+              <stop offset="0%" stopColor="white" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="white" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          
           {/* Blade */}
-          <rect x="22" y="20" width="16" height="100" fill={currentKnife.bladeColor} />
-          <polygon points="30,10 22,20 38,20" fill={currentKnife.bladeColor} />
+          <rect x="30" y="20" width="20" height="110" fill="url(#blade-gradient)" rx="2" />
+          <polygon points="40,5 30,20 50,20" fill={currentKnife.bladeColor} />
+          
+          {/* Blade shine */}
+          <ellipse cx="37" cy="60" rx="6" ry="30" fill="url(#blade-shine)" opacity="0.5" />
+          
+          {/* Guard */}
+          <rect x="25" y="130" width="30" height="5" fill="#808080" rx="2" />
           
           {/* Handle */}
-          <rect x="18" y="120" width="24" height="50" fill={currentKnife.handleColor} rx="4" />
+          <rect x="28" y="135" width="24" height="55" fill={currentKnife.handleColor} rx="4" />
           
           {/* Handle details */}
-          <line x1="18" y1="135" x2="42" y2="135" stroke="rgba(0,0,0,0.3)" strokeWidth="2" />
-          <line x1="18" y1="150" x2="42" y2="150" stroke="rgba(0,0,0,0.3)" strokeWidth="2" />
+          <line x1="28" y1="150" x2="52" y2="150" stroke="rgba(0,0,0,0.3)" strokeWidth="2" />
+          <line x1="28" y1="165" x2="52" y2="165" stroke="rgba(0,0,0,0.3)" strokeWidth="2" />
+          <line x1="28" y1="180" x2="52" y2="180" stroke="rgba(0,0,0,0.3)" strokeWidth="2" />
         </svg>
       </div>
       

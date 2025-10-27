@@ -44,11 +44,19 @@ const defaultKnives: KnifeDesign[] = [
 
 // Load from localStorage
 const loadKnivesData = (): { knives: KnifeDesign[]; currentId: string } => {
+  if (typeof window === 'undefined') return { knives: defaultKnives, currentId: "classic" };
+  
   try {
     const saved = localStorage.getItem('knifeHitKnives');
     if (saved) {
       const data = JSON.parse(saved);
-      return { knives: data.knives || defaultKnives, currentId: data.currentId || "classic" };
+      // Merge with default knives to ensure new knives are added
+      const savedKnives = data.knives || [];
+      const mergedKnives = defaultKnives.map(defaultKnife => {
+        const saved = savedKnives.find((k: KnifeDesign) => k.id === defaultKnife.id);
+        return saved ? { ...defaultKnife, unlocked: saved.unlocked } : defaultKnife;
+      });
+      return { knives: mergedKnives, currentId: data.currentId || "classic" };
     }
   } catch {}
   return { knives: defaultKnives, currentId: "classic" };

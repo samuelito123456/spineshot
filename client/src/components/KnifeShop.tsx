@@ -74,18 +74,39 @@ export function KnifeShop({ onClose }: KnifeShopProps) {
             >
               <div style={{
                 width: '100%',
-                height: '60px',
+                height: '80px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: '10px'
+                marginBottom: '10px',
+                position: 'relative'
               }}>
-                {/* Knife preview */}
-                <svg width="40" height="60" viewBox="0 0 40 60">
-                  <rect x="16" y="0" width="8" height="40" fill={knife.bladeColor} />
-                  <rect x="14" y="40" width="12" height="15" fill={knife.handleColor} />
-                  <polygon points="20,0 16,4 24,4" fill={knife.bladeColor} />
-                </svg>
+                {/* Knife preview with glow effect */}
+                <div style={{
+                  position: 'relative',
+                  filter: isSelected ? 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.6))' : 'none'
+                }}>
+                  <svg width="50" height="80" viewBox="0 0 50 80">
+                    {/* Blade */}
+                    <defs>
+                      <linearGradient id={`blade-${knife.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor={knife.bladeColor} stopOpacity="0.8" />
+                        <stop offset="50%" stopColor={knife.bladeColor} stopOpacity="1" />
+                        <stop offset="100%" stopColor={knife.bladeColor} stopOpacity="0.8" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="20" y="5" width="10" height="45" fill={`url(#blade-${knife.id})`} />
+                    <polygon points="25,0 20,5 30,5" fill={knife.bladeColor} />
+                    
+                    {/* Guard */}
+                    <rect x="17" y="50" width="16" height="3" fill="#808080" rx="1" />
+                    
+                    {/* Handle */}
+                    <rect x="19" y="53" width="12" height="22" fill={knife.handleColor} rx="2" />
+                    <line x1="19" y1="60" x2="31" y2="60" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
+                    <line x1="19" y1="67" x2="31" y2="67" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
+                  </svg>
+                </div>
               </div>
               
               <div style={{ fontSize: '14px', fontWeight: 'bold', textAlign: 'center', marginBottom: '5px' }}>
