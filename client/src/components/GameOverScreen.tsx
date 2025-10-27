@@ -1,8 +1,11 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 
 export function GameOverScreen() {
-  const { restart, score, currentStage, highScore } = useKnifeHit();
-  const isNewHighScore = score === highScore && score > 0;
+  const { restart, score, currentStage, totalApples } = useKnifeHit();
+  
+  const goToMenu = () => {
+    useKnifeHit.setState({ phase: 'menu' });
+  };
   
   return (
     <div style={{
@@ -15,86 +18,162 @@ export function GameOverScreen() {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'rgba(2, 28, 50, 0.95)',
+      background: 'rgba(0, 0, 0, 0.85)',
       color: 'white',
       fontFamily: 'Inter, sans-serif',
       zIndex: 100
     }}>
+      {/* Top Bar */}
       <div style={{
-        fontSize: '48px',
-        fontWeight: 'bold',
-        marginBottom: '20px',
-        color: '#FF4444'
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: '60px',
+        background: 'linear-gradient(180deg, rgba(0,40,80,0.9) 0%, rgba(0,30,60,0.7) 100%)',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        padding: '0 20px'
       }}>
-        GAME OVER
-      </div>
-      
-      {isNewHighScore && (
+        {/* HOME Button */}
+        <button
+          onClick={goToMenu}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: '#FFD700',
+            fontSize: '18px',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontFamily: 'Inter, sans-serif'
+          }}
+        >
+          <span style={{ fontSize: '24px' }}>◄</span>
+          HOME
+        </button>
+        
+        {/* Apples */}
         <div style={{
-          fontSize: '20px',
-          marginBottom: '15px',
-          color: '#FFD700',
-          fontWeight: 'bold'
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          fontSize: '24px',
+          fontWeight: 'bold',
+          color: '#FFD700'
         }}>
-          🎉 NEW HIGH SCORE! 🎉
+          <span>{totalApples}</span>
+          <span style={{ fontSize: '28px' }}>🍎</span>
         </div>
-      )}
-      
-      <div style={{
-        fontSize: '24px',
-        marginBottom: '10px',
-        opacity: 0.9
-      }}>
-        Reached Stage {currentStage}
       </div>
       
+      {/* Blue 3D Banner */}
       <div style={{
-        fontSize: '32px',
-        fontWeight: 'bold',
-        marginBottom: '10px'
+        position: 'relative',
+        marginBottom: '50px',
+        filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))'
       }}>
-        Score: {score}
-      </div>
-      
-      {highScore > 0 && !isNewHighScore && (
+        {/* Back layer (darker blue) */}
         <div style={{
-          fontSize: '18px',
-          marginBottom: '30px',
-          opacity: 0.7
-        }}>
-          Best: {highScore}
-        </div>
-      )}
-      
-      {isNewHighScore && (
-        <div style={{
-          marginBottom: '30px'
+          position: 'absolute',
+          top: '10px',
+          left: '-15px',
+          right: '-15px',
+          height: '200px',
+          background: 'linear-gradient(135deg, #1a4d9f 0%, #0d3d8f 100%)',
+          transform: 'skewY(-2deg) rotate(-1deg)',
+          borderRadius: '15px',
+          zIndex: 1
         }} />
-      )}
+        
+        {/* Middle layer */}
+        <div style={{
+          position: 'absolute',
+          top: '5px',
+          left: '-10px',
+          right: '-10px',
+          height: '200px',
+          background: 'linear-gradient(135deg, #2563d9 0%, #1a4d9f 100%)',
+          transform: 'skewY(-1deg)',
+          borderRadius: '15px',
+          zIndex: 2
+        }} />
+        
+        {/* Front layer */}
+        <div style={{
+          position: 'relative',
+          width: '400px',
+          height: '200px',
+          background: 'linear-gradient(135deg, #3b82f6 0%, #2563d9 100%)',
+          borderRadius: '15px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '20px',
+          zIndex: 3,
+          boxShadow: 'inset 0 2px 20px rgba(255,255,255,0.2)'
+        }}>
+          {/* Score */}
+          <div style={{
+            fontSize: '80px',
+            fontWeight: '900',
+            color: 'white',
+            textShadow: '0 4px 10px rgba(0,0,0,0.3)',
+            lineHeight: '1',
+            marginBottom: '10px'
+          }}>
+            {score}
+          </div>
+          
+          {/* Stage */}
+          <div style={{
+            fontSize: '32px',
+            fontWeight: '900',
+            color: '#FFD700',
+            textShadow: '0 2px 8px rgba(0,0,0,0.4)',
+            letterSpacing: '2px'
+          }}>
+            STAGE {currentStage}
+          </div>
+        </div>
+      </div>
       
+      {/* RESTART Button */}
       <button
         onClick={restart}
         style={{
-          padding: '16px 48px',
-          fontSize: '24px',
-          fontWeight: 'bold',
-          background: 'white',
-          color: '#021C32',
+          padding: '20px 70px',
+          fontSize: '28px',
+          fontWeight: '900',
+          background: 'linear-gradient(180deg, #5FFF5F 0%, #3FD03F 100%)',
+          color: 'white',
           border: 'none',
-          borderRadius: '8px',
+          borderRadius: '50px',
           cursor: 'pointer',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
-          transition: 'transform 0.2s',
-          fontFamily: 'Inter, sans-serif'
+          boxShadow: '0 6px 0 #2D8F2D, 0 8px 20px rgba(0,0,0,0.4)',
+          transition: 'transform 0.1s, box-shadow 0.1s',
+          fontFamily: 'Inter, sans-serif',
+          letterSpacing: '2px',
+          marginBottom: '40px'
         }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.transform = 'scale(1.05)';
+        onMouseDown={(e) => {
+          e.currentTarget.style.transform = 'translateY(4px)';
+          e.currentTarget.style.boxShadow = '0 2px 0 #2D8F2D, 0 4px 10px rgba(0,0,0,0.4)';
+        }}
+        onMouseUp={(e) => {
+          e.currentTarget.style.transform = 'translateY(0)';
+          e.currentTarget.style.boxShadow = '0 6px 0 #2D8F2D, 0 8px 20px rgba(0,0,0,0.4)';
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.transform = 'scale(1)';
+          e.currentTarget.style.transform = 'translateY(0)';
+          e.currentTarget.style.boxShadow = '0 6px 0 #2D8F2D, 0 8px 20px rgba(0,0,0,0.4)';
         }}
       >
-        TRY AGAIN
+        RESTART
       </button>
     </div>
   );
