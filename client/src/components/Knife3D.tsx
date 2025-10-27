@@ -14,7 +14,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
       <group>
         {/* Main blade body with metallic effect */}
         <mesh position={[0, 0.4, 0]} castShadow>
-          <boxGeometry args={[0.08, 0.8, 0.03]} />
+          <boxGeometry args={[0.12, 1.0, 0.05]} />
           <meshStandardMaterial 
             color={bladeColor}
             metalness={0.95}
@@ -24,8 +24,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         </mesh>
         
         {/* Blade shine/highlight strip */}
-        <mesh position={[0.02, 0.4, 0.016]}>
-          <boxGeometry args={[0.02, 0.75, 0.001]} />
+        <mesh position={[0.03, 0.4, 0.026]}>
+          <boxGeometry args={[0.03, 0.95, 0.001]} />
           <meshBasicMaterial 
             color="#ffffff"
             transparent
@@ -34,8 +34,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         </mesh>
         
         {/* Blade edge (darker) */}
-        <mesh position={[-0.04, 0.4, 0]}>
-          <boxGeometry args={[0.005, 0.8, 0.032]} />
+        <mesh position={[-0.06, 0.4, 0]}>
+          <boxGeometry args={[0.008, 1.0, 0.052]} />
           <meshStandardMaterial 
             color="#888888"
             metalness={0.9}
@@ -44,8 +44,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         </mesh>
         
         {/* Blade tip */}
-        <mesh position={[0, 0.85, 0]} castShadow>
-          <coneGeometry args={[0.04, 0.15, 8]} />
+        <mesh position={[0, 0.95, 0]} castShadow>
+          <coneGeometry args={[0.06, 0.2, 8]} />
           <meshStandardMaterial 
             color={bladeColor}
             metalness={0.95}
@@ -55,8 +55,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         </mesh>
         
         {/* Tip shine */}
-        <mesh position={[0.015, 0.88, 0.016]}>
-          <coneGeometry args={[0.015, 0.1, 4]} />
+        <mesh position={[0.02, 0.98, 0.026]}>
+          <coneGeometry args={[0.02, 0.12, 4]} />
           <meshBasicMaterial 
             color="#ffffff"
             transparent
@@ -72,8 +72,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
     return (
       <group>
         {/* Main handle body with gradient effect */}
-        <mesh position={[0, -0.15, 0]} castShadow>
-          <cylinderGeometry args={[0.065, 0.065, 0.35, 16]} />
+        <mesh position={[0, -0.2, 0]} castShadow>
+          <cylinderGeometry args={[0.08, 0.08, 0.45, 16]} />
           <meshStandardMaterial 
             color={handleColor}
             roughness={0.5}
@@ -83,8 +83,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         
         {/* Handle grip grooves */}
         {[0, 1, 2].map((i) => (
-          <mesh key={i} position={[0, -0.25 + i * 0.12, 0]}>
-            <torusGeometry args={[0.068, 0.008, 8, 16]} />
+          <mesh key={i} position={[0, -0.32 + i * 0.15, 0]}>
+            <torusGeometry args={[0.083, 0.01, 8, 16]} />
             <meshStandardMaterial 
               color="#000000"
               roughness={0.8}
@@ -93,8 +93,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         ))}
         
         {/* Handle highlight */}
-        <mesh position={[0.04, -0.15, 0]}>
-          <cylinderGeometry args={[0.02, 0.02, 0.3, 8]} />
+        <mesh position={[0.05, -0.2, 0]}>
+          <cylinderGeometry args={[0.025, 0.025, 0.4, 8]} />
           <meshBasicMaterial 
             color="#ffffff"
             transparent
@@ -103,8 +103,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         </mesh>
         
         {/* Pommel (bottom cap) */}
-        <mesh position={[0, -0.35, 0]} castShadow>
-          <sphereGeometry args={[0.075, 12, 12]} />
+        <mesh position={[0, -0.45, 0]} castShadow>
+          <sphereGeometry args={[0.09, 12, 12]} />
           <meshStandardMaterial 
             color={handleColor}
             roughness={0.4}
@@ -113,8 +113,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
         </mesh>
         
         {/* Pommel highlight */}
-        <mesh position={[0.03, -0.33, 0.03]}>
-          <sphereGeometry args={[0.025, 8, 8]} />
+        <mesh position={[0.04, -0.42, 0.04]}>
+          <sphereGeometry args={[0.03, 8, 8]} />
           <meshBasicMaterial 
             color="#ffffff"
             transparent
@@ -129,7 +129,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
     <group>
       {/* Guard between blade and handle */}
       <mesh position={[0, 0.02, 0]} castShadow>
-        <boxGeometry args={[0.16, 0.05, 0.06]} />
+        <boxGeometry args={[0.2, 0.06, 0.08]} />
         <meshStandardMaterial 
           color="#707070"
           metalness={0.9}
@@ -138,8 +138,8 @@ export function Knife3D({ bladeColor, handleColor, knifeId }: Knife3DProps) {
       </mesh>
       
       {/* Guard shine */}
-      <mesh position={[0, 0.02, 0.031]}>
-        <boxGeometry args={[0.14, 0.03, 0.001]} />
+      <mesh position={[0, 0.02, 0.041]}>
+        <boxGeometry args={[0.18, 0.04, 0.001]} />
         <meshBasicMaterial 
           color="#ffffff"
           transparent
