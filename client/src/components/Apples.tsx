@@ -10,8 +10,8 @@ export function Apples({ apples }: ApplesProps) {
       {apples.map((apple) => {
         if (apple.hit) return null;
         
-        // Position apples on the target surface (near the edge)
-        const radius = 1.95;
+        // Position apples on the target surface (at the edge)
+        const radius = 2.1;
         const x = Math.cos(apple.angle) * radius;
         const y = Math.sin(apple.angle) * radius;
         
