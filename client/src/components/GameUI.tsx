@@ -17,11 +17,13 @@ export function GameUI() {
       {/* Top Left - Score */}
       <div style={{
         position: 'absolute',
-        top: '20px',
-        left: '20px',
-        fontSize: '36px',
-        fontWeight: 'bold',
-        color: '#FFD700'
+        top: '25px',
+        left: '25px',
+        fontSize: '42px',
+        fontWeight: '900',
+        color: '#FFD700',
+        textShadow: '0 2px 8px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.3)',
+        letterSpacing: '1px'
       }}>
         {score}
       </div>
@@ -29,7 +31,7 @@ export function GameUI() {
       {/* Top Center - Knives remaining (dots) and Stage */}
       <div style={{
         position: 'absolute',
-        top: '20px',
+        top: '25px',
         left: '50%',
         transform: 'translateX(-50%)',
         textAlign: 'center'
@@ -37,29 +39,36 @@ export function GameUI() {
         {/* Dots for remaining knives */}
         <div style={{
           display: 'flex',
-          gap: '8px',
+          gap: '10px',
           justifyContent: 'center',
-          marginBottom: '8px',
+          marginBottom: '12px',
           alignItems: 'center'
         }}>
           {Array.from({ length: knivesPerStage }).map((_, i) => (
             <div
               key={i}
               style={{
-                width: '12px',
-                height: '12px',
+                width: '14px',
+                height: '14px',
                 borderRadius: '50%',
-                background: i < knivesRemaining ? 'white' : 'rgba(255,255,255,0.3)',
-                boxShadow: i < knivesRemaining ? '0 0 8px rgba(255,255,255,0.6)' : 'none'
+                background: i < knivesRemaining 
+                  ? 'white' 
+                  : 'rgba(255,255,255,0.25)',
+                boxShadow: i < knivesRemaining 
+                  ? '0 0 12px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.3)' 
+                  : 'inset 0 2px 4px rgba(0,0,0,0.3)',
+                border: i < knivesRemaining ? '2px solid rgba(255,255,255,0.5)' : 'none',
+                transition: 'all 0.3s ease'
               }}
             />
           ))}
           {/* X symbol after dots */}
           <div style={{
-            fontSize: '18px',
+            fontSize: '20px',
             fontWeight: 'bold',
-            opacity: 0.7,
-            marginLeft: '4px'
+            opacity: 0.6,
+            marginLeft: '6px',
+            textShadow: '0 1px 3px rgba(0,0,0,0.5)'
           }}>
             ✕
           </div>
@@ -67,10 +76,13 @@ export function GameUI() {
         
         {/* Stage label */}
         <div style={{
-          fontSize: '24px',
-          fontWeight: 'bold',
+          fontSize: '28px',
+          fontWeight: '900',
           color: isBossStage ? '#FFD700' : 'white',
-          letterSpacing: '1px'
+          letterSpacing: '2px',
+          textShadow: isBossStage 
+            ? '0 2px 8px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.4)' 
+            : '0 2px 8px rgba(0,0,0,0.6)'
         }}>
           STAGE {currentStage}
         </div>
@@ -79,33 +91,59 @@ export function GameUI() {
       {/* Top Right - Apples */}
       <div style={{
         position: 'absolute',
-        top: '20px',
-        right: '20px',
-        fontSize: '28px',
-        fontWeight: 'bold',
+        top: '25px',
+        right: '25px',
+        fontSize: '32px',
+        fontWeight: '900',
         display: 'flex',
         alignItems: 'center',
-        gap: '8px',
-        color: '#FFD700'
+        gap: '10px',
+        color: '#FFD700',
+        textShadow: '0 2px 8px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.3)'
       }}>
         <span>{totalApples}</span>
-        <span style={{ fontSize: '32px' }}>🍎</span>
+        <span style={{ 
+          fontSize: '38px',
+          filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.4))'
+        }}>🍎</span>
       </div>
       
       {/* Bottom Left - Stuck knives counter (mini knife icons) */}
       <div style={{
         position: 'absolute',
-        bottom: '30px',
-        left: '20px',
+        bottom: '40px',
+        left: '25px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '10px'
+        gap: '12px'
       }}>
         {stuckKnives.slice(0, Math.min(6, stuckKnives.length)).map((knife, i) => (
-          <svg key={knife.id} width="30" height="40" viewBox="0 0 30 40" style={{ opacity: 0.8 }}>
-            <rect x="12" y="5" width="6" height="20" fill="#D3D3D3" />
-            <polygon points="15,0 12,5 18,5" fill="#D3D3D3" />
-            <rect x="10" y="25" width="10" height="12" fill="#FF6B35" rx="2" />
+          <svg 
+            key={knife.id} 
+            width="35" 
+            height="45" 
+            viewBox="0 0 35 45" 
+            style={{ 
+              opacity: 0.9,
+              filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.4))',
+              transition: 'all 0.2s ease'
+            }}
+          >
+            {/* Blade with gradient */}
+            <defs>
+              <linearGradient id={`mini-blade-${i}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#B0B0B0" />
+                <stop offset="50%" stopColor="#E8E8E8" />
+                <stop offset="100%" stopColor="#B0B0B0" />
+              </linearGradient>
+            </defs>
+            <rect x="14" y="6" width="7" height="22" fill={`url(#mini-blade-${i})`} rx="1" />
+            <polygon points="17.5,0 14,6 21,6" fill="#D3D3D3" />
+            
+            {/* Handle */}
+            <rect x="12" y="28" width="11" height="14" fill="#FF6B35" rx="2" />
+            <line x1="12" y1="33" x2="23" y2="33" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
+            <line x1="12" y1="37" x2="23" y2="37" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
           </svg>
         ))}
       </div>
