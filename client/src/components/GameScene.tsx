@@ -26,7 +26,7 @@ export function GameScene() {
   const [waitingKnifeKey, setWaitingKnifeKey] = useState(0);
   
   const { phase, stuckKnives, apples, throwKnife, gameOver, hitApple, updateRotation } = useKnifeHit();
-  const { playHit, playSuccess } = useAudio();
+  const { playHit, playSuccess, playLand } = useAudio();
 
   // Update rotation
   useFrame((state, delta) => {
@@ -107,6 +107,7 @@ export function GameScene() {
     }
     
     // Knife successfully stuck
+    playLand();
     throwKnife(knifeAngleOnTarget);
     setFlyingKnife(null);
   };
