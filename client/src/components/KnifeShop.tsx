@@ -6,11 +6,12 @@ interface KnifeShopProps {
 }
 
 export function KnifeShop({ onClose }: KnifeShopProps) {
-  const { totalApples } = useKnifeHit();
+  const { totalApples, spendApples } = useKnifeHit();
   const { knives, currentKnifeId, unlockKnife, selectKnife } = useKnives();
   
   const handleUnlock = (id: string, cost: number) => {
     if (totalApples >= cost) {
+      spendApples(cost);
       unlockKnife(id);
       selectKnife(id);
     }

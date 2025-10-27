@@ -34,6 +34,7 @@ export interface KnifeHitState {
   startGame: () => void;
   throwKnife: (angle: number) => void;
   hitApple: (appleId: string) => void;
+  spendApples: (amount: number) => void;
   gameOver: () => void;
   nextLevel: () => void;
   restart: () => void;
@@ -183,6 +184,13 @@ export const useKnifeHit = create<KnifeHitState>()(
       });
       
       console.log(`Apple hit! +${applePoints} points. Total score: ${newScore}, Total apples: ${newTotalApples}`);
+    },
+    
+    spendApples: (amount: number) => {
+      const state = get();
+      const newTotalApples = Math.max(0, state.totalApples - amount);
+      set({ totalApples: newTotalApples });
+      console.log(`Spent ${amount} apples. Remaining: ${newTotalApples}`);
     },
     
     gameOver: () => {
