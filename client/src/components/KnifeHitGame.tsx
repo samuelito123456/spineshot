@@ -25,23 +25,38 @@ export function KnifeHitGame() {
       
       {(phase === "playing" || phase === "level_complete") && (
         <>
-          <Canvas
-            camera={{
-              position: [0, 0, 10],
-              fov: 50,
-              near: 0.1,
-              far: 1000
-            }}
-            gl={{
-              antialias: true,
-              alpha: true
-            }}
-            style={{ background: 'transparent' }}
-          >
-            <Suspense fallback={null}>
-              <GameScene />
-            </Suspense>
-          </Canvas>
+          <div style={{ 
+            position: 'absolute', 
+            top: 0, 
+            left: 0, 
+            width: '100%', 
+            height: '100%' 
+          }}>
+            <Canvas
+              camera={{
+                position: [0, 0, 10],
+                fov: 50,
+                near: 0.1,
+                far: 1000
+              }}
+              gl={{
+                antialias: true,
+                alpha: true
+              }}
+              style={{ 
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                background: 'transparent'
+              }}
+            >
+              <Suspense fallback={null}>
+                <GameScene />
+              </Suspense>
+            </Canvas>
+          </div>
           
           <GameUI />
         </>
