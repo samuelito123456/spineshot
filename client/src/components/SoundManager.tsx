@@ -6,7 +6,7 @@ export function SoundManager() {
   
   useEffect(() => {
     // Load sounds
-    const hitAudio = new Audio("/sounds/hit.mp3");
+    const hitAudio = new Audio("/sounds/fantasy-game-sword-cut-sound-effect-get-more-on-my-patreon-339824.mp3");
     const successAudio = new Audio("/sounds/success.mp3");
     const bgMusic = new Audio("/sounds/background.mp3");
     
