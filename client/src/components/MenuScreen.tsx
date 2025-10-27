@@ -186,7 +186,8 @@ export function MenuScreen() {
           letterSpacing: '2px',
           display: 'flex',
           alignItems: 'center',
-          gap: '10px'
+          gap: '10px',
+          marginBottom: '120px'
         }}
         onMouseDown={(e) => {
           e.currentTarget.style.transform = 'translateY(4px)';
