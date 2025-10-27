@@ -82,6 +82,9 @@ export function GameScene() {
         setFlyingKnife(null);
         setBouncingKnife(true);
         
+        // Play error/collision sound
+        playLand();
+        
         // Delay game over to show bounce animation
         setTimeout(() => {
           gameOver();
@@ -107,7 +110,6 @@ export function GameScene() {
     }
     
     // Knife successfully stuck
-    playLand();
     throwKnife(knifeAngleOnTarget);
     setFlyingKnife(null);
   };
