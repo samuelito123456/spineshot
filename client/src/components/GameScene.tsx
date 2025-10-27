@@ -105,17 +105,6 @@ export function GameScene() {
           console.log("Apple hit!");
           hitApple(apple.id);
           playSuccess();
-          
-          // Add particle effect
-          const radius = 1.6;
-          const x = Math.cos(apple.angle) * radius;
-          const y = Math.sin(apple.angle) * radius;
-          const newParticle: Particle = {
-            id: `particle-${Date.now()}-${Math.random()}`,
-            position: [x, y, 0.25],
-            color: "#FF0000"
-          };
-          setParticles(prev => [...prev, newParticle]);
         }
       }
     }
