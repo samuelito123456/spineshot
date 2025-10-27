@@ -8,12 +8,14 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased text-foreground;
     margin: 0;
     padding: 0;
     overflow: hidden;
     width: 100vw;
     height: 100vh;
+    background: linear-gradient(180deg, #0a6e3f 0%, #0c8a4f 40%, #0ea560 70%, #10c070 100%);
+    background-attachment: fixed;
   }
 }
 
