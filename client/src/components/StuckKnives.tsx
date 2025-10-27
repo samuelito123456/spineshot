@@ -1,4 +1,5 @@
 import { StuckKnife } from "@/lib/stores/useKnifeHit";
+import { useKnives } from "@/lib/stores/useKnives";
 import * as THREE from "three";
 
 interface StuckKnivesProps {
@@ -6,6 +7,8 @@ interface StuckKnivesProps {
 }
 
 export function StuckKnives({ knives }: StuckKnivesProps) {
+  const currentKnife = useKnives((state) => state.getCurrentKnife());
+  
   return (
     <>
       {knives.map((knife) => {
@@ -20,19 +23,19 @@ export function StuckKnives({ knives }: StuckKnivesProps) {
             {/* Knife blade - pointing inward */}
             <mesh position={[0, 0.4, 0]}>
               <boxGeometry args={[0.08, 0.8, 0.02]} />
-              <meshStandardMaterial color="#C0C0C0" metalness={0.8} roughness={0.2} />
+              <meshStandardMaterial color={currentKnife.bladeColor} metalness={0.8} roughness={0.2} />
             </mesh>
             
             {/* Knife handle - visible outside */}
             <mesh position={[0, -0.15, 0]}>
               <boxGeometry args={[0.12, 0.3, 0.04]} />
-              <meshStandardMaterial color="#2C1810" />
+              <meshStandardMaterial color={currentKnife.handleColor} />
             </mesh>
             
             {/* Blade tip - embedded in target */}
             <mesh position={[0, 0.85, 0]}>
               <coneGeometry args={[0.04, 0.15, 4]} />
-              <meshStandardMaterial color="#C0C0C0" metalness={0.8} roughness={0.2} />
+              <meshStandardMaterial color={currentKnife.bladeColor} metalness={0.8} roughness={0.2} />
             </mesh>
           </group>
         );

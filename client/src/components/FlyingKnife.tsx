@@ -1,5 +1,6 @@
 import { useRef, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
+import { useKnives } from "@/lib/stores/useKnives";
 import * as THREE from "three";
 
 interface FlyingKnifeProps {
@@ -8,6 +9,7 @@ interface FlyingKnifeProps {
 
 export function FlyingKnife({ onLanded }: FlyingKnifeProps) {
   const meshRef = useRef<THREE.Group>(null);
+  const currentKnife = useKnives((state) => state.getCurrentKnife());
   const startY = -6;
   const endY = -2.2;
   const duration = 0.3;
@@ -38,19 +40,19 @@ export function FlyingKnife({ onLanded }: FlyingKnifeProps) {
           {/* Knife blade */}
           <mesh position={[0, 0.4, 0]}>
             <boxGeometry args={[0.08, 0.8, 0.02]} />
-            <meshStandardMaterial color="#C0C0C0" metalness={0.8} roughness={0.2} />
+            <meshStandardMaterial color={currentKnife.bladeColor} metalness={0.8} roughness={0.2} />
           </mesh>
           
           {/* Knife handle */}
           <mesh position={[0, -0.15, 0]}>
             <boxGeometry args={[0.12, 0.3, 0.04]} />
-            <meshStandardMaterial color="#2C1810" />
+            <meshStandardMaterial color={currentKnife.handleColor} />
           </mesh>
           
           {/* Blade tip */}
           <mesh position={[0, 0.85, 0]}>
             <coneGeometry args={[0.04, 0.15, 4]} />
-            <meshStandardMaterial color="#C0C0C0" metalness={0.8} roughness={0.2} />
+            <meshStandardMaterial color={currentKnife.bladeColor} metalness={0.8} roughness={0.2} />
           </mesh>
         </group>
       </mesh>

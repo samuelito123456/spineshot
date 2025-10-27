@@ -1,7 +1,14 @@
+import { useState } from "react";
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
+import { KnifeShop } from "./KnifeShop";
 
 export function MenuScreen() {
   const startGame = useKnifeHit((state) => state.startGame);
+  const [showShop, setShowShop] = useState(false);
+  
+  if (showShop) {
+    return <KnifeShop onClose={() => setShowShop(false)} />;
+  }
   
   return (
     <div style={{
@@ -48,7 +55,8 @@ export function MenuScreen() {
           cursor: 'pointer',
           boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
           transition: 'transform 0.2s',
-          fontFamily: 'Inter, sans-serif'
+          fontFamily: 'Inter, sans-serif',
+          marginBottom: '20px'
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = 'scale(1.05)';
@@ -60,8 +68,33 @@ export function MenuScreen() {
         START GAME
       </button>
       
+      <button
+        onClick={() => setShowShop(true)}
+        style={{
+          padding: '12px 36px',
+          fontSize: '18px',
+          fontWeight: 'bold',
+          background: 'rgba(255, 255, 255, 0.2)',
+          color: 'white',
+          border: '2px solid white',
+          borderRadius: '8px',
+          cursor: 'pointer',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+          transition: 'transform 0.2s',
+          fontFamily: 'Inter, sans-serif'
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.transform = 'scale(1.05)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = 'scale(1)';
+        }}
+      >
+        KNIFE SHOP
+      </button>
+      
       <div style={{
-        marginTop: '60px',
+        marginTop: '40px',
         fontSize: '14px',
         opacity: 0.6
       }}>
