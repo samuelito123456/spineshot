@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RotatingTarget } from "./RotatingTarget";
 import { FlyingKnife } from "./FlyingKnife";
+import { WaitingKnife } from "./WaitingKnife";
 import { StuckKnives } from "./StuckKnives";
 import { Apples } from "./Apples";
 import { ParticleEffect } from "./ParticleEffect";
@@ -20,6 +21,7 @@ export function GameScene() {
   const [currentRotation, setCurrentRotation] = useState(0);
   const [flyingKnife, setFlyingKnife] = useState<{ startTime: number; targetAngle: number } | null>(null);
   const [particles, setParticles] = useState<Particle[]>([]);
+  const [waitingKnifeKey, setWaitingKnifeKey] = useState(0);
   
   const { phase, stuckKnives, apples, throwKnife, gameOver, hitApple, updateRotation } = useKnifeHit();
   const { playHit, playSuccess } = useAudio();
@@ -49,6 +51,9 @@ export function GameScene() {
       startTime: Date.now(),
       targetAngle: 0
     });
+    
+    // Spawn new waiting knife
+    setWaitingKnifeKey(prev => prev + 1);
   };
 
   // Handle knife landing - knife lands at bottom of screen pointing up
@@ -121,6 +126,12 @@ export function GameScene() {
         <Apples apples={apples} />
       </group>
       
+      {/* Waiting knife at bottom */}
+      {!flyingKnife && phase === "playing" && (
+        <WaitingKnife key={waitingKnifeKey} />
+      )}
+      
+      {/* Flying knife */}
       {flyingKnife && (
         <FlyingKnife
           onLanded={handleKnifeLanded}
