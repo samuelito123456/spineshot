@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 export function RotatingTarget() {
   const isBossStage = useKnifeHit((state) => state.isBossStage);
-  const woodTexture = useTexture("/textures/wood_hq.jpg");
+  const woodTexture = useTexture("/textures/wood_target.jpg");
   
   // Configure wood texture for better appearance
   woodTexture.wrapS = woodTexture.wrapT = THREE.RepeatWrapping;
