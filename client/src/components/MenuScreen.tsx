@@ -208,11 +208,12 @@ export function MenuScreen() {
       {/* Bottom Icons */}
       <div style={{
         position: 'absolute',
-        bottom: '30px',
-        left: '50%',
-        transform: 'translateX(-50%)',
+        bottom: '20px',
+        left: '0',
+        right: '0',
         display: 'flex',
-        gap: '50px',
+        justifyContent: 'center',
+        gap: '80px',
         alignItems: 'center'
       }}>
         <div 
