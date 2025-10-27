@@ -20,14 +20,26 @@ interface KnivesState {
 }
 
 const defaultKnives: KnifeDesign[] = [
-  { id: "classic", name: "Classic", cost: 0, unlocked: true, bladeColor: "#C0C0C0", handleColor: "#2C1810" },
-  { id: "golden", name: "Golden", cost: 50, unlocked: false, bladeColor: "#FFD700", handleColor: "#8B4513" },
-  { id: "ruby", name: "Ruby", cost: 100, unlocked: false, bladeColor: "#FF0000", handleColor: "#4B0000" },
-  { id: "emerald", name: "Emerald", cost: 150, unlocked: false, bladeColor: "#50C878", handleColor: "#0B4F00" },
-  { id: "sapphire", name: "Sapphire", cost: 200, unlocked: false, bladeColor: "#0F52BA", handleColor: "#000080" },
-  { id: "amethyst", name: "Amethyst", cost: 250, unlocked: false, bladeColor: "#9966CC", handleColor: "#4B0082" },
-  { id: "obsidian", name: "Obsidian", cost: 300, unlocked: false, bladeColor: "#1C1C1C", handleColor: "#000000" },
-  { id: "crystal", name: "Crystal", cost: 350, unlocked: false, bladeColor: "#E0FFFF", handleColor: "#B0E0E6" },
+  { id: "classic", name: "Classic", cost: 0, unlocked: true, bladeColor: "#D3D3D3", handleColor: "#FF6B35" },
+  { id: "shadow", name: "Shadow", cost: 50, unlocked: false, bladeColor: "#4A4A4A", handleColor: "#8B4513" },
+  { id: "crimson", name: "Crimson", cost: 100, unlocked: false, bladeColor: "#C0C0C0", handleColor: "#DC143C" },
+  { id: "royal", name: "Royal", cost: 150, unlocked: false, bladeColor: "#B8B8B8", handleColor: "#4169E1" },
+  { id: "emerald", name: "Emerald", cost: 200, unlocked: false, bladeColor: "#A9A9A9", handleColor: "#2E8B57" },
+  { id: "golden", name: "Golden", cost: 250, unlocked: false, bladeColor: "#FFD700", handleColor: "#DAA520" },
+  { id: "amethyst", name: "Amethyst", cost: 300, unlocked: false, bladeColor: "#E6E6FA", handleColor: "#9370DB" },
+  { id: "azure", name: "Azure", cost: 350, unlocked: false, bladeColor: "#87CEEB", handleColor: "#1E90FF" },
+  { id: "jade", name: "Jade", cost: 400, unlocked: false, bladeColor: "#98FB98", handleColor: "#00A86B" },
+  { id: "ruby", name: "Ruby", cost: 450, unlocked: false, bladeColor: "#FFB6C1", handleColor: "#E0115F" },
+  { id: "obsidian", name: "Obsidian", cost: 500, unlocked: false, bladeColor: "#2F4F4F", handleColor: "#000000" },
+  { id: "pearl", name: "Pearl", cost: 550, unlocked: false, bladeColor: "#F0F8FF", handleColor: "#FFE4E1" },
+  { id: "copper", name: "Copper", cost: 600, unlocked: false, bladeColor: "#B87333", handleColor: "#CD7F32" },
+  { id: "citrine", name: "Citrine", cost: 650, unlocked: false, bladeColor: "#FFF8DC", handleColor: "#FFD700" },
+  { id: "turquoise", name: "Turquoise", cost: 700, unlocked: false, bladeColor: "#40E0D0", handleColor: "#00CED1" },
+  { id: "onyx", name: "Onyx", cost: 750, unlocked: false, bladeColor: "#353839", handleColor: "#0F0F0F" },
+  { id: "coral", name: "Coral", cost: 800, unlocked: false, bladeColor: "#FF7F50", handleColor: "#FF6347" },
+  { id: "violet", name: "Violet", cost: 850, unlocked: false, bladeColor: "#EE82EE", handleColor: "#8A2BE2" },
+  { id: "mint", name: "Mint", cost: 900, unlocked: false, bladeColor: "#98FF98", handleColor: "#3EB489" },
+  { id: "diamond", name: "Diamond", cost: 1000, unlocked: false, bladeColor: "#B9F2FF", handleColor: "#E3F9FF" },
 ];
 
 // Load from localStorage

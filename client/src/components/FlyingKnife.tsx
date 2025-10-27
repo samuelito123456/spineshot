@@ -1,6 +1,7 @@
 import { useRef, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useKnives } from "@/lib/stores/useKnives";
+import { Knife3D } from "./Knife3D";
 import * as THREE from "three";
 
 interface FlyingKnifeProps {
@@ -36,25 +37,11 @@ export function FlyingKnife({ onLanded }: FlyingKnifeProps) {
   return (
     <group ref={meshRef} position={[0, startY, 0]}>
       <mesh rotation={[0, 0, 0]}>
-        <group>
-          {/* Knife blade */}
-          <mesh position={[0, 0.4, 0]}>
-            <boxGeometry args={[0.08, 0.8, 0.02]} />
-            <meshStandardMaterial color={currentKnife.bladeColor} metalness={0.8} roughness={0.2} />
-          </mesh>
-          
-          {/* Knife handle */}
-          <mesh position={[0, -0.15, 0]}>
-            <boxGeometry args={[0.12, 0.3, 0.04]} />
-            <meshStandardMaterial color={currentKnife.handleColor} />
-          </mesh>
-          
-          {/* Blade tip */}
-          <mesh position={[0, 0.85, 0]}>
-            <coneGeometry args={[0.04, 0.15, 4]} />
-            <meshStandardMaterial color={currentKnife.bladeColor} metalness={0.8} roughness={0.2} />
-          </mesh>
-        </group>
+        <Knife3D 
+          bladeColor={currentKnife.bladeColor}
+          handleColor={currentKnife.handleColor}
+          knifeId={currentKnife.id}
+        />
       </mesh>
     </group>
   );

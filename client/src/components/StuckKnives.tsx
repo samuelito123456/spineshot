@@ -1,5 +1,6 @@
 import { StuckKnife } from "@/lib/stores/useKnifeHit";
 import { useKnives } from "@/lib/stores/useKnives";
+import { Knife3D } from "./Knife3D";
 import * as THREE from "three";
 
 interface StuckKnivesProps {
@@ -20,23 +21,11 @@ export function StuckKnives({ knives }: StuckKnivesProps) {
         
         return (
           <group key={knife.id} position={[x, y, 0.25]} rotation={[0, 0, knife.angle + Math.PI / 2]}>
-            {/* Knife blade - pointing inward */}
-            <mesh position={[0, 0.4, 0]}>
-              <boxGeometry args={[0.08, 0.8, 0.02]} />
-              <meshStandardMaterial color={currentKnife.bladeColor} metalness={0.8} roughness={0.2} />
-            </mesh>
-            
-            {/* Knife handle - visible outside */}
-            <mesh position={[0, -0.15, 0]}>
-              <boxGeometry args={[0.12, 0.3, 0.04]} />
-              <meshStandardMaterial color={currentKnife.handleColor} />
-            </mesh>
-            
-            {/* Blade tip - embedded in target */}
-            <mesh position={[0, 0.85, 0]}>
-              <coneGeometry args={[0.04, 0.15, 4]} />
-              <meshStandardMaterial color={currentKnife.bladeColor} metalness={0.8} roughness={0.2} />
-            </mesh>
+            <Knife3D 
+              bladeColor={currentKnife.bladeColor}
+              handleColor={currentKnife.handleColor}
+              knifeId={currentKnife.id}
+            />
           </group>
         );
       })}
