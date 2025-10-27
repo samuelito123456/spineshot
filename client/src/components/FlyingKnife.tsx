@@ -3,11 +3,10 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 interface FlyingKnifeProps {
-  targetAngle: number;
-  onLanded: (angle: number) => void;
+  onLanded: () => void;
 }
 
-export function FlyingKnife({ targetAngle, onLanded }: FlyingKnifeProps) {
+export function FlyingKnife({ onLanded }: FlyingKnifeProps) {
   const meshRef = useRef<THREE.Group>(null);
   const startY = -6;
   const endY = -2.2;
@@ -28,7 +27,7 @@ export function FlyingKnife({ targetAngle, onLanded }: FlyingKnifeProps) {
     
     // When knife reaches target
     if (progress >= 1) {
-      onLanded(targetAngle);
+      onLanded();
     }
   });
 

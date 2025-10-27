@@ -32,32 +32,37 @@ export function GameScene() {
   const handleClick = () => {
     if (phase !== "playing" || flyingKnife !== null) return;
     
-    console.log("Knife throw initiated!");
+    console.log("Knife throw initiated! Target rotation:", (currentRotation * 180 / Math.PI).toFixed(1), "degrees");
     setFlyingKnife({
       startTime: Date.now(),
-      targetAngle: currentRotation
+      targetAngle: 0
     });
   };
 
-  // Handle knife landing
-  const handleKnifeLanded = (targetAngle: number) => {
-    console.log("Knife landed at rotation:", (targetAngle * 180 / Math.PI).toFixed(1), "degrees");
+  // Handle knife landing - pass current rotation to determine landing angle
+  const handleKnifeLanded = () => {
+    // The knife lands at the bottom (angle = -PI/2 in world space)
+    // We need to calculate where that is relative to the current target rotation
+    const landingAngleInWorld = -Math.PI / 2;
+    const knifeAngleOnTarget = landingAngleInWorld - currentRotation;
+    
+    console.log("Knife landing - Target rotation:", (currentRotation * 180 / Math.PI).toFixed(1), "degrees, Knife angle on target:", (knifeAngleOnTarget * 180 / Math.PI).toFixed(1), "degrees");
     
     // Check collision with existing knives
     const minAngleDifference = 0.35; // About 20 degrees in radians
     
-    const normalizedTargetAngle = ((targetAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const normalizedKnifeAngle = ((knifeAngleOnTarget % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     
     for (const knife of stuckKnives) {
-      const normalizedKnifeAngle = ((knife.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const normalizedExistingKnife = ((knife.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
       
-      let diff = Math.abs(normalizedTargetAngle - normalizedKnifeAngle);
+      let diff = Math.abs(normalizedKnifeAngle - normalizedExistingKnife);
       if (diff > Math.PI) {
         diff = Math.PI * 2 - diff;
       }
       
       if (diff < minAngleDifference) {
-        console.log("COLLISION! Knife hit another knife!");
+        console.log("COLLISION! Knife hit another knife! Diff:", (diff * 180 / Math.PI).toFixed(1), "degrees");
         setFlyingKnife(null);
         gameOver();
         return;
@@ -69,7 +74,7 @@ export function GameScene() {
       if (!apple.hit) {
         const normalizedAppleAngle = ((apple.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
         
-        let diff = Math.abs(normalizedTargetAngle - normalizedAppleAngle);
+        let diff = Math.abs(normalizedKnifeAngle - normalizedAppleAngle);
         if (diff > Math.PI) {
           diff = Math.PI * 2 - diff;
         }
@@ -82,8 +87,8 @@ export function GameScene() {
       }
     }
     
-    // Knife successfully stuck
-    throwKnife(targetAngle);
+    // Knife successfully stuck - store angle relative to target rotation
+    throwKnife(knifeAngleOnTarget);
     playHit();
     setFlyingKnife(null);
   };
@@ -101,7 +106,6 @@ export function GameScene() {
       
       {flyingKnife && (
         <FlyingKnife
-          targetAngle={flyingKnife.targetAngle}
           onLanded={handleKnifeLanded}
         />
       )}
