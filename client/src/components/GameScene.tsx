@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RotatingTarget } from "./RotatingTarget";
 import { FlyingKnife } from "./FlyingKnife";
+import { BouncingKnife } from "./BouncingKnife";
 import { WaitingKnife } from "./WaitingKnife";
 import { StuckKnives } from "./StuckKnives";
 import { Apples } from "./Apples";
@@ -20,6 +21,7 @@ export function GameScene() {
   const targetRef = useRef<THREE.Group>(null);
   const [currentRotation, setCurrentRotation] = useState(0);
   const [flyingKnife, setFlyingKnife] = useState<{ startTime: number; targetAngle: number } | null>(null);
+  const [bouncingKnife, setBouncingKnife] = useState(false);
   const [particles, setParticles] = useState<Particle[]>([]);
   const [waitingKnifeKey, setWaitingKnifeKey] = useState(0);
   
@@ -78,7 +80,12 @@ export function GameScene() {
       if (diff < minAngleDifference) {
         console.log("COLLISION! Knife too close to existing knife! Diff:", (diff * 180 / Math.PI).toFixed(1), "degrees");
         setFlyingKnife(null);
-        gameOver();
+        setBouncingKnife(true);
+        
+        // Delay game over to show bounce animation
+        setTimeout(() => {
+          gameOver();
+        }, 300);
         return;
       }
     }
@@ -127,7 +134,7 @@ export function GameScene() {
       </group>
       
       {/* Waiting knife at bottom */}
-      {!flyingKnife && phase === "playing" && (
+      {!flyingKnife && !bouncingKnife && phase === "playing" && (
         <WaitingKnife key={waitingKnifeKey} />
       )}
       
@@ -135,6 +142,13 @@ export function GameScene() {
       {flyingKnife && (
         <FlyingKnife
           onLanded={handleKnifeLanded}
+        />
+      )}
+      
+      {/* Bouncing knife on collision */}
+      {bouncingKnife && (
+        <BouncingKnife
+          onComplete={() => setBouncingKnife(false)}
         />
       )}
       
