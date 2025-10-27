@@ -14,7 +14,14 @@
     overflow: hidden;
     width: 100vw;
     height: 100vh;
-    background: linear-gradient(180deg, #0a6e3f 0%, #0c8a4f 40%, #0ea560 70%, #10c070 100%);
+    background-color: #0d4d3d;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 80px,
+      rgba(0, 0, 0, 0.2) 80px,
+      rgba(0, 0, 0, 0.2) 160px
+    );
     background-attachment: fixed;
   }
 }
