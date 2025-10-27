@@ -106,7 +106,7 @@ export function GameUI() {
         }}>🍎</span>
       </div>
       
-      {/* Bottom Left - Stuck knives counter (mini knife icons) */}
+      {/* Bottom Left - Remaining knives counter (mini knife icons) */}
       <div style={{
         position: 'absolute',
         bottom: '40px',
@@ -115,35 +115,38 @@ export function GameUI() {
         flexDirection: 'column',
         gap: '12px'
       }}>
-        {stuckKnives.slice(0, Math.min(6, stuckKnives.length)).map((knife, i) => (
-          <svg 
-            key={knife.id} 
-            width="35" 
-            height="45" 
-            viewBox="0 0 35 45" 
-            style={{ 
-              opacity: 0.9,
-              filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.4))',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            {/* Blade with gradient */}
-            <defs>
-              <linearGradient id={`mini-blade-${i}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#B0B0B0" />
-                <stop offset="50%" stopColor="#E8E8E8" />
-                <stop offset="100%" stopColor="#B0B0B0" />
-              </linearGradient>
-            </defs>
-            <rect x="14" y="6" width="7" height="22" fill={`url(#mini-blade-${i})`} rx="1" />
-            <polygon points="17.5,0 14,6 21,6" fill="#D3D3D3" />
-            
-            {/* Handle */}
-            <rect x="12" y="28" width="11" height="14" fill="#FF6B35" rx="2" />
-            <line x1="12" y1="33" x2="23" y2="33" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
-            <line x1="12" y1="37" x2="23" y2="37" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
-          </svg>
-        ))}
+        {Array.from({ length: knivesPerStage }).map((_, i) => {
+          const isThrown = i < (knivesPerStage - knivesRemaining);
+          return (
+            <svg 
+              key={i} 
+              width="35" 
+              height="45" 
+              viewBox="0 0 35 45" 
+              style={{ 
+                opacity: isThrown ? 0.3 : 0.9,
+                filter: isThrown ? 'grayscale(100%)' : 'drop-shadow(0 2px 4px rgba(0,0,0,0.4))',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              {/* Blade with gradient */}
+              <defs>
+                <linearGradient id={`mini-blade-${i}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#B0B0B0" />
+                  <stop offset="50%" stopColor="#E8E8E8" />
+                  <stop offset="100%" stopColor="#B0B0B0" />
+                </linearGradient>
+              </defs>
+              <rect x="14" y="6" width="7" height="22" fill={`url(#mini-blade-${i})`} rx="1" />
+              <polygon points="17.5,0 14,6 21,6" fill="#D3D3D3" />
+              
+              {/* Handle */}
+              <rect x="12" y="28" width="11" height="14" fill="#FF6B35" rx="2" />
+              <line x1="12" y1="33" x2="23" y2="33" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
+              <line x1="12" y1="37" x2="23" y2="37" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
+            </svg>
+          );
+        })}
       </div>
     </div>
   );
