@@ -36,9 +36,8 @@ export function KnifeHitGame() {
               antialias: true,
               alpha: true
             }}
+            style={{ background: 'transparent' }}
           >
-            <color attach="background" args={["transparent"]} />
-            
             <Suspense fallback={null}>
               <GameScene />
             </Suspense>
