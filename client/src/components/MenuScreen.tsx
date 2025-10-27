@@ -3,12 +3,14 @@ import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 import { useKnives } from "@/lib/stores/useKnives";
 import { useAudio } from "@/lib/stores/useAudio";
 import { KnifeShop } from "./KnifeShop";
+import { SettingsDialog } from "./SettingsDialog";
 
 export function MenuScreen() {
   const { startGame, currentStage, score, totalApples } = useKnifeHit();
   const currentKnife = useKnives((state) => state.getCurrentKnife());
   const { playButton } = useAudio();
   const [showShop, setShowShop] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   
   if (showShop) {
     return <KnifeShop onClose={() => setShowShop(false)} />;
@@ -228,6 +230,10 @@ export function MenuScreen() {
           🎁
         </div>
         <div 
+          onClick={() => {
+            playButton();
+            setShowSettings(true);
+          }}
           style={{ 
             fontSize: '50px', 
             cursor: 'pointer', 
@@ -246,6 +252,12 @@ export function MenuScreen() {
           ⚙️
         </div>
       </div>
+      
+      {/* Settings Dialog */}
+      <SettingsDialog 
+        open={showSettings} 
+        onClose={() => setShowSettings(false)} 
+      />
     </div>
   );
 }
