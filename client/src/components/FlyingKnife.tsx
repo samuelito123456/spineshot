@@ -11,9 +11,9 @@ interface FlyingKnifeProps {
 export function FlyingKnife({ onLanded }: FlyingKnifeProps) {
   const meshRef = useRef<THREE.Group>(null);
   const currentKnife = useKnives((state) => state.getCurrentKnife());
-  const startY = -6;
+  const startY = -4;
   const endY = -2.2;
-  const duration = 0.3;
+  const duration = 0.15;
   const startTime = useRef(Date.now());
 
   useFrame(() => {
