@@ -16,8 +16,8 @@ export function KnifeHitGame() {
       height: '100vh', 
       position: 'relative', 
       overflow: 'hidden',
-      background: 'linear-gradient(180deg, #1a1a2e 0%, #16213e 30%, #0f3460 70%, #533483 100%)',
-      backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(255,255,255,0.05) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(83,52,131,0.2) 0%, transparent 50%)'
+      background: 'linear-gradient(180deg, #0a6e3f 0%, #0c8a4f 40%, #0ea560 70%, #10c070 100%)',
+      backgroundImage: 'radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1) 0%, transparent 40%), radial-gradient(circle at 70% 80%, rgba(0,0,0,0.15) 0%, transparent 50%)'
     }}>
       {phase === "menu" && <MenuScreen />}
       
