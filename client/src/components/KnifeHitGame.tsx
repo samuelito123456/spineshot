@@ -16,7 +16,8 @@ export function KnifeHitGame() {
       height: '100vh', 
       position: 'relative', 
       overflow: 'hidden',
-      background: '#021C32'
+      background: 'linear-gradient(180deg, #1a4d4d 0%, #0d3333 50%, #0a2626 100%)',
+      backgroundImage: 'repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(0,0,0,0.1) 50px, rgba(0,0,0,0.1) 100px)'
     }}>
       {phase === "menu" && <MenuScreen />}
       
@@ -31,10 +32,10 @@ export function KnifeHitGame() {
             }}
             gl={{
               antialias: true,
-              alpha: false
+              alpha: true
             }}
           >
-            <color attach="background" args={["#021C32"]} />
+            <color attach="background" args={["transparent"]} />
             
             <Suspense fallback={null}>
               <GameScene />
