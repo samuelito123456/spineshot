@@ -1,9 +1,15 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 import { BossTarget } from "./BossTarget";
+import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 export function RotatingTarget() {
   const isBossStage = useKnifeHit((state) => state.isBossStage);
+  const woodTexture = useTexture("/textures/wood.jpg");
+  
+  // Configure wood texture for better appearance
+  woodTexture.wrapS = woodTexture.wrapT = THREE.RepeatWrapping;
+  woodTexture.repeat.set(2, 2);
   
   // Show boss target for boss stages
   if (isBossStage) {
@@ -16,7 +22,7 @@ export function RotatingTarget() {
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
         <cylinderGeometry args={[2.1, 2.1, 0.3, 64]} />
         <meshStandardMaterial 
-          color="#8B5A3C"
+          map={woodTexture}
           roughness={0.8}
           metalness={0.1}
         />
@@ -49,6 +55,7 @@ export function RotatingTarget() {
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, -0.02]}>
         <cylinderGeometry args={[2.15, 2.15, 0.05, 64]} />
         <meshStandardMaterial 
+          map={woodTexture}
           color="#5D3A1A"
           roughness={0.9}
         />
