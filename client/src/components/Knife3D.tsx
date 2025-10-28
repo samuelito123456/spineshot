@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { useEffect, useRef } from "react";
+import { useEffect, useState, useMemo } from "react";
 
 interface Knife3DProps {
   bladeColor: string;
@@ -9,7 +9,7 @@ interface Knife3DProps {
 }
 
 export function Knife3D({ bladeColor, handleColor, knifeId, opacity = 1 }: Knife3DProps) {
-  const textureRef = useRef<THREE.CanvasTexture | null>(null);
+  const [texture, setTexture] = useState<THREE.CanvasTexture | null>(null);
   
   useEffect(() => {
     // Create canvas matching SVG dimensions
@@ -105,20 +105,25 @@ export function Knife3D({ bladeColor, handleColor, knifeId, opacity = 1 }: Knife
     ctx.fill();
     
     // Create texture
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.needsUpdate = true;
-    textureRef.current = texture;
+    const newTexture = new THREE.CanvasTexture(canvas);
+    newTexture.needsUpdate = true;
+    setTexture(newTexture);
     
     return () => {
-      texture.dispose();
+      newTexture.dispose();
     };
   }, [bladeColor, handleColor]);
+  
+  // Don't render until texture is ready
+  if (!texture) {
+    return null;
+  }
   
   return (
     <mesh>
       <planeGeometry args={[0.7, 1.1]} />
       <meshBasicMaterial 
-        map={textureRef.current} 
+        map={texture} 
         transparent 
         opacity={opacity}
         side={THREE.DoubleSide}
