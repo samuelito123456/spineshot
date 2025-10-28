@@ -117,7 +117,7 @@ export function GameUI() {
         left: '20px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '0px',
+        gap: '-5px',
         pointerEvents: 'none'
       }}>
         {Array.from({ length: knivesPerStage }).map((_, i) => {
@@ -126,11 +126,12 @@ export function GameUI() {
             <div
               key={i}
               style={{
-                width: '70px',
-                height: '80px',
+                width: '90px',
+                height: '45px',
                 opacity: isThrown ? 0.25 : 1,
                 filter: isThrown ? 'grayscale(100%) brightness(0.5)' : 'drop-shadow(0 3px 6px rgba(0,0,0,0.5))',
-                transition: 'all 0.3s ease'
+                transition: 'all 0.3s ease',
+                marginBottom: '-10px'
               }}
             >
               <Canvas
@@ -139,7 +140,7 @@ export function GameUI() {
               >
                 <ambientLight intensity={0.8} />
                 <directionalLight position={[2, 2, 2]} intensity={1} />
-                <group scale={1}>
+                <group scale={1.2}>
                   <Knife3D
                     bladeColor={currentKnife.bladeColor}
                     handleColor={currentKnife.handleColor}
