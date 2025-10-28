@@ -65,7 +65,7 @@ export function MenuScreen() {
           lineHeight: '0.9',
           marginBottom: '-10px'
         }}>
-          KNIFE
+          SPIN
         </div>
         <div style={{
           fontSize: '80px',
@@ -75,7 +75,7 @@ export function MenuScreen() {
           letterSpacing: '8px',
           lineHeight: '0.9'
         }}>
-          HIT
+          SHOT
         </div>
         
         {/* Knife decoration between text */}
