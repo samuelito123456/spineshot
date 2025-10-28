@@ -1,7 +1,5 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 import { useKnives } from "@/lib/stores/useKnives";
-import { Canvas } from "@react-three/fiber";
-import { Knife3D } from "./Knife3D";
 
 interface KnifeShopProps {
   onClose: () => void;
@@ -84,27 +82,32 @@ export function KnifeShop({ onClose }: KnifeShopProps) {
                 position: 'relative',
                 filter: isSelected ? 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.6))' : 'none'
               }}>
-                {/* 3D Knife preview */}
-                <Canvas
-                  style={{ 
-                    width: '100%', 
-                    height: '100%',
-                    pointerEvents: 'none'
-                  }}
-                  camera={{ position: [0, 0, 4], fov: 50 }}
-                >
-                  <ambientLight intensity={0.6} />
-                  <directionalLight position={[2, 2, 2]} intensity={0.8} />
-                  <directionalLight position={[-2, -2, -2]} intensity={0.3} />
+                {/* Simple SVG Knife preview */}
+                <svg width="50" height="80" viewBox="0 0 50 80">
+                  <defs>
+                    <linearGradient id={`blade-${knife.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor={knife.bladeColor} stopOpacity="0.8" />
+                      <stop offset="50%" stopColor={knife.bladeColor} stopOpacity="1" />
+                      <stop offset="100%" stopColor={knife.bladeColor} stopOpacity="0.8" />
+                    </linearGradient>
+                    <filter id={`glow-${knife.id}`}>
+                      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                      <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <rect x="20" y="5" width="10" height="45" fill={`url(#blade-${knife.id})`} filter={`url(#glow-${knife.id})`} />
+                  <polygon points="25,0 20,5 30,5" fill={knife.bladeColor} filter={`url(#glow-${knife.id})`} />
+                  <ellipse cx="23" cy="25" rx="2" ry="15" fill="rgba(255,255,255,0.4)" />
                   
-                  <group rotation={[0, 0, 0]}>
-                    <Knife3D 
-                      bladeColor={knife.bladeColor}
-                      handleColor={knife.handleColor}
-                      knifeId={knife.id}
-                    />
-                  </group>
-                </Canvas>
+                  <rect x="17" y="50" width="16" height="3" fill="#808080" rx="1" />
+                  
+                  <rect x="19" y="53" width="12" height="22" fill={knife.handleColor} rx="2" />
+                  <line x1="19" y1="60" x2="31" y2="60" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
+                  <line x1="19" y1="67" x2="31" y2="67" stroke="rgba(0,0,0,0.3)" strokeWidth="1" />
+                </svg>
               </div>
               
               <div style={{ fontSize: '14px', fontWeight: 'bold', textAlign: 'center', marginBottom: '5px' }}>
