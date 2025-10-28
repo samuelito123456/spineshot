@@ -4,8 +4,6 @@ import { useKnives } from "@/lib/stores/useKnives";
 import { useAudio } from "@/lib/stores/useAudio";
 import { KnifeShop } from "./KnifeShop";
 import { SettingsDialog } from "./SettingsDialog";
-import { Canvas } from "@react-three/fiber";
-import { Knife3D } from "./Knife3D";
 
 export function MenuScreen() {
   const { startGame, currentStage, score, totalApples } = useKnifeHit();
@@ -119,30 +117,69 @@ export function MenuScreen() {
         <span>SCORE {score}</span>
       </div>
       
-      {/* Knife Display - 3D Model */}
+      {/* Knife Display - Large & Clear */}
       <div style={{
         marginBottom: '40px',
-        width: '200px',
-        height: '250px',
-        filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.5))'
+        filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))'
       }}>
-        <Canvas
-          camera={{ position: [0, 0, 5], fov: 50 }}
-          style={{ width: '100%', height: '100%' }}
-        >
-          <ambientLight intensity={0.7} />
-          <directionalLight position={[3, 3, 3]} intensity={1.2} />
-          <directionalLight position={[-2, -2, -2]} intensity={0.4} />
-          <pointLight position={[0, 2, 2]} intensity={0.8} color="#ffffff" />
+        <svg width="120" height="300" viewBox="0 0 120 300">
+          <defs>
+            <linearGradient id="main-blade-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={currentKnife.bladeColor} stopOpacity="0.7" />
+              <stop offset="40%" stopColor={currentKnife.bladeColor} stopOpacity="1" />
+              <stop offset="100%" stopColor={currentKnife.bladeColor} stopOpacity="0.7" />
+            </linearGradient>
+            <radialGradient id="main-blade-shine">
+              <stop offset="0%" stopColor="white" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="white" stopOpacity="0" />
+            </radialGradient>
+            <filter id="main-glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
           
-          <group rotation={[0, 0, 0]} position={[0, 0.5, 0]}>
-            <Knife3D 
-              bladeColor={currentKnife.bladeColor}
-              handleColor={currentKnife.handleColor}
-              knifeId={currentKnife.id}
-            />
-          </group>
-        </Canvas>
+          {/* Blade Shadow for depth */}
+          <rect x="47" y="27" width="32" height="165" fill="rgba(0,0,0,0.2)" rx="4" />
+          
+          {/* Main Blade */}
+          <rect x="45" y="25" width="30" height="165" fill="url(#main-blade-gradient)" rx="3" filter="url(#main-glow)" />
+          
+          {/* Blade tip */}
+          <polygon points="60,5 45,25 75,25" fill={currentKnife.bladeColor} filter="url(#main-glow)" />
+          
+          {/* Blade edge - darker line */}
+          <rect x="42" y="25" width="3" height="165" fill="rgba(0,0,0,0.3)" rx="1" />
+          
+          {/* Blade shine - large highlight */}
+          <ellipse cx="55" cy="100" rx="8" ry="60" fill="url(#main-blade-shine)" opacity="0.6" />
+          
+          {/* Sharp edge highlight */}
+          <rect x="72" y="30" width="2" height="155" fill="rgba(255,255,255,0.4)" rx="1" />
+          
+          {/* Guard */}
+          <rect x="35" y="190" width="50" height="8" fill="#707070" rx="3" />
+          <rect x="35" y="191" width="50" height="3" fill="#909090" rx="2" />
+          
+          {/* Handle */}
+          <rect x="42" y="198" width="36" height="85" fill={currentKnife.handleColor} rx="6" />
+          
+          {/* Handle wrap details */}
+          <line x1="42" y1="215" x2="78" y2="215" stroke="rgba(0,0,0,0.4)" strokeWidth="3" />
+          <line x1="42" y1="230" x2="78" y2="230" stroke="rgba(0,0,0,0.4)" strokeWidth="3" />
+          <line x1="42" y1="245" x2="78" y2="245" stroke="rgba(0,0,0,0.4)" strokeWidth="3" />
+          <line x1="42" y1="260" x2="78" y2="260" stroke="rgba(0,0,0,0.4)" strokeWidth="3" />
+          
+          {/* Handle highlight */}
+          <rect x="70" y="203" width="6" height="75" fill="rgba(255,255,255,0.15)" rx="3" />
+          
+          {/* Pommel */}
+          <ellipse cx="60" cy="283" rx="20" ry="12" fill={currentKnife.handleColor} />
+          <ellipse cx="60" cy="281" rx="18" ry="10" fill="rgba(255,255,255,0.1)" />
+        </svg>
       </div>
       
       {/* Play Button */}
