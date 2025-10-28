@@ -7,7 +7,7 @@ export function LevelCompleteScreen() {
   const { playSuccess } = useAudio();
   const [scale, setScale] = useState(0);
   
-  // Auto-advance after a short delay
+  // Auto-advance after a longer delay
   useEffect(() => {
     // Play success sound when screen appears
     playSuccess();
@@ -17,8 +17,8 @@ export function LevelCompleteScreen() {
     
     const timer = setTimeout(() => {
       setScale(0);
-      setTimeout(nextLevel, 200);
-    }, 1200);
+      setTimeout(nextLevel, 300);
+    }, 2500);
     
     return () => clearTimeout(timer);
   }, [nextLevel, playSuccess]);

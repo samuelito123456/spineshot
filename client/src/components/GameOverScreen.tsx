@@ -1,9 +1,20 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 import { useAudio } from "@/lib/stores/useAudio";
+import { useState, useEffect } from "react";
 
 export function GameOverScreen() {
   const { restart, score, currentStage, totalApples } = useKnifeHit();
   const { playButton } = useAudio();
+  const [opacity, setOpacity] = useState(0);
+  const [scale, setScale] = useState(0.8);
+  
+  useEffect(() => {
+    // Fade in animation
+    setTimeout(() => {
+      setOpacity(1);
+      setScale(1);
+    }, 100);
+  }, []);
   
   const goToMenu = () => {
     playButton();
@@ -24,7 +35,9 @@ export function GameOverScreen() {
       background: 'rgba(0, 0, 0, 0.85)',
       color: 'white',
       fontFamily: 'Inter, sans-serif',
-      zIndex: 100
+      zIndex: 100,
+      opacity: opacity,
+      transition: 'opacity 0.5s ease-out'
     }}>
       {/* Top Bar */}
       <div style={{
@@ -77,7 +90,9 @@ export function GameOverScreen() {
       <div style={{
         position: 'relative',
         marginBottom: '50px',
-        filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))'
+        filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))',
+        transform: `scale(${scale})`,
+        transition: 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)'
       }}>
         {/* Back layer (darker blue) */}
         <div style={{
