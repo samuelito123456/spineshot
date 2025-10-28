@@ -1,12 +1,16 @@
 import { useKnifeHit } from "@/lib/stores/useKnifeHit";
 import { useAudio } from "@/lib/stores/useAudio";
 import { useState, useEffect } from "react";
+import { KnifeShop } from "./KnifeShop";
+import { SettingsDialog } from "./SettingsDialog";
 
 export function GameOverScreen() {
   const { restart, score, currentStage, totalApples } = useKnifeHit();
   const { playButton } = useAudio();
   const [opacity, setOpacity] = useState(0);
   const [scale, setScale] = useState(0.8);
+  const [showShop, setShowShop] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   
   useEffect(() => {
     // Fade in animation
@@ -20,6 +24,10 @@ export function GameOverScreen() {
     playButton();
     useKnifeHit.setState({ phase: 'menu' });
   };
+  
+  if (showShop) {
+    return <KnifeShop onClose={() => setShowShop(false)} />;
+  }
   
   return (
     <div style={{
@@ -196,6 +204,69 @@ export function GameOverScreen() {
       >
         RESTART
       </button>
+      
+      {/* Bottom Icons */}
+      <div style={{
+        position: 'absolute',
+        bottom: '20px',
+        left: '0',
+        right: '0',
+        display: 'flex',
+        justifyContent: 'center',
+        gap: '80px',
+        alignItems: 'center'
+      }}>
+        <div 
+          onClick={() => {
+            playButton();
+            setShowShop(true);
+          }}
+          style={{ 
+            fontSize: '50px', 
+            cursor: 'pointer', 
+            opacity: 0.8,
+            transition: 'all 0.2s'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.opacity = '1';
+            e.currentTarget.style.transform = 'scale(1.1)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.opacity = '0.8';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+        >
+          🎁
+        </div>
+        <div 
+          onClick={() => {
+            playButton();
+            setShowSettings(true);
+          }}
+          style={{ 
+            fontSize: '50px', 
+            cursor: 'pointer', 
+            opacity: 0.8,
+            transition: 'all 0.2s'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.opacity = '1';
+            e.currentTarget.style.transform = 'scale(1.1)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.opacity = '0.8';
+            e.currentTarget.style.transform = 'scale(1)';
+          }}
+        >
+          ⚙️
+        </div>
+      </div>
+      
+      {/* Settings Dialog */}
+      <SettingsDialog 
+        open={showSettings} 
+        onClose={() => setShowSettings(false)} 
+      />
     </div>
   );
 }
