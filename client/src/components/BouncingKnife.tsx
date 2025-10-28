@@ -16,6 +16,7 @@ export function BouncingKnife({ onComplete }: BouncingKnifeProps) {
   const duration = 0.6;
   const startTime = useRef(Date.now());
   const [hasCompleted, setHasCompleted] = useState(false);
+  const [opacity, setOpacity] = useState(1);
 
   useFrame(() => {
     if (!meshRef.current) return;
@@ -32,17 +33,8 @@ export function BouncingKnife({ onComplete }: BouncingKnifeProps) {
     // Spinning rotation during bounce
     meshRef.current.rotation.z = progress * Math.PI * 4;
     
-    // Fade out
-    if (meshRef.current.children[0]) {
-      const mesh = meshRef.current.children[0] as THREE.Mesh;
-      mesh.traverse((child) => {
-        if (child instanceof THREE.Mesh && child.material) {
-          const material = child.material as THREE.Material;
-          material.transparent = true;
-          material.opacity = 1 - progress * 0.8;
-        }
-      });
-    }
+    // Update opacity
+    setOpacity(1 - progress * 0.8);
     
     // When animation complete
     if (progress >= 1 && !hasCompleted) {
@@ -53,13 +45,12 @@ export function BouncingKnife({ onComplete }: BouncingKnifeProps) {
 
   return (
     <group ref={meshRef} position={[0, startY, 0]}>
-      <mesh rotation={[0, 0, 0]}>
-        <Knife3D 
-          bladeColor={currentKnife.bladeColor}
-          handleColor={currentKnife.handleColor}
-          knifeId={currentKnife.id}
-        />
-      </mesh>
+      <Knife3D 
+        bladeColor={currentKnife.bladeColor}
+        handleColor={currentKnife.handleColor}
+        knifeId={currentKnife.id}
+        opacity={opacity}
+      />
     </group>
   );
 }

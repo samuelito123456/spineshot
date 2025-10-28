@@ -68,13 +68,11 @@ export function FlyingKnife({ onLanded }: FlyingKnifeProps) {
 
   return (
     <group ref={meshRef} position={[0, startY, 0]}>
-      <mesh rotation={[0, 0, 0]}>
-        <Knife3D 
-          bladeColor={currentKnife.bladeColor}
-          handleColor={currentKnife.handleColor}
-          knifeId={currentKnife.id}
-        />
-      </mesh>
+      <Knife3D 
+        bladeColor={currentKnife.bladeColor}
+        handleColor={currentKnife.handleColor}
+        knifeId={currentKnife.id}
+      />
     </group>
   );
 }
