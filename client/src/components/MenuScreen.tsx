@@ -119,10 +119,10 @@ export function MenuScreen() {
       
       {/* Knife Display - Large & Clear */}
       <div style={{
-        marginBottom: '40px',
-        filter: 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.6))'
+        marginBottom: '30px',
+        filter: 'drop-shadow(0 0 20px rgba(255, 255, 255, 0.4))'
       }}>
-        <svg width="120" height="300" viewBox="0 0 120 300">
+        <svg width="100" height="220" viewBox="0 0 120 300">
           <defs>
             <linearGradient id="main-blade-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor={currentKnife.bladeColor} stopOpacity="0.7" />
