@@ -115,7 +115,13 @@ export function GameScene() {
   };
 
   return (
-    <group onClick={handleClick}>
+    <>
+      {/* Invisible clickable area covering whole screen */}
+      <mesh onClick={handleClick} position={[0, 0, -5]}>
+        <planeGeometry args={[100, 100]} />
+        <meshBasicMaterial transparent opacity={0} />
+      </mesh>
+      
       <ambientLight intensity={0.8} />
       <directionalLight position={[5, 5, 5]} intensity={1} />
       
@@ -155,6 +161,6 @@ export function GameScene() {
           }}
         />
       ))}
-    </group>
+    </>
   );
 }
