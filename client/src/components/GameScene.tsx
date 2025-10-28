@@ -60,6 +60,12 @@ export function GameScene() {
 
   // Handle knife landing - knife lands at bottom of screen pointing up
   const handleKnifeLanded = () => {
+    // Don't process if game is not in playing state
+    if (phase !== "playing") {
+      setFlyingKnife(null);
+      return;
+    }
+    
     // Bottom position in target's local space is at angle 270 degrees (-90 degrees or -PI/2)
     // Account for current rotation to find where the knife will stick
     const bottomAngle = -Math.PI / 2;
