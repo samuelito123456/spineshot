@@ -1,4 +1,4 @@
-import { Apple } from "@/lib/stores/useKnifeHit";
+import { Apple, useKnifeHit } from "@/lib/stores/useKnifeHit";
 import { useFrame } from "@react-three/fiber";
 import { useState, useRef } from "react";
 import * as THREE from "three";
@@ -11,14 +11,15 @@ function AppleComponent({ apple }: { apple: Apple }) {
   const [exploding, setExploding] = useState(false);
   const [explosionProgress, setExplosionProgress] = useState(0);
   const groupRef = useRef<THREE.Group>(null);
+  const phase = useKnifeHit((state) => state.phase);
   
   // Position apples on the target surface (at the edge)
   const radius = 2.1;
   const x = Math.cos(apple.angle) * radius;
   const y = Math.sin(apple.angle) * radius;
   
-  // Start explosion when apple is hit
-  if (apple.hit && !exploding) {
+  // Start explosion when apple is hit OR when level completes
+  if ((apple.hit || phase === "level_complete") && !exploding) {
     setExploding(true);
   }
   
