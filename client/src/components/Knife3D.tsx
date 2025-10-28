@@ -51,7 +51,7 @@ export function Knife3D({ bladeColor, handleColor, knifeId, opacity = 1 }: Knife
   }, [scene, bladeColor, handleColor, opacity]);
   
   return (
-    <group scale={[0.8, 0.8, 0.8]}>
+    <group scale={[2.5, 2.5, 2.5]}>
       <primitive object={clonedScene} />
     </group>
   );
